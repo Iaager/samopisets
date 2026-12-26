@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Самописец — некоммерческий фанатский справочник: хронология вымышленной вселенной по Э. Э. К. Гаске, события, фракции, синтеты, произведения и настольные ролевые правила. Все права на оригинальную франшизу — у правообладателей.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='17'%20r='13'%20fill='%230a0e12'/%3E%3Cpath%20d='M8%2011%20L11.4%2022%20L16%2013.6%20L20.6%2022%20L24%2011'%20fill='none'%20stroke='%23e0a83c'%20stroke-width='1.8'%20stroke-linejoin='round'%20stroke-linecap='round'/%3E%3Cpath%20d='M16%2013.6%20L16%2023'%20fill='none'%20stroke='%23e0a83c'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Самописец — фанатский справочник"><meta property="og:description" content="Самописец — некоммерческий фанатский справочник: хронология вымышленной вселенной по Э. Э. К. Гаске, события, фракции, синтеты, произведения и настольные ролевые правила. Все права на оригинальную франшизу — у правообладателей."><meta property="og:type" content="website"><meta property="og:url" content="https://iaager.github.io/samopisets/"><meta property="og:site_name" content="Самописец"><meta property="og:image" content="https://iaager.github.io/samopisets/og-image.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='17'%20r='13'%20fill='%230a0e12'/%3E%3Cpath%20d='M8%2011%20L11.4%2022%20L16%2013.6%20L20.6%2022%20L24%2011'%20fill='none'%20stroke='%23e0a83c'%20stroke-width='1.8'%20stroke-linejoin='round'%20stroke-linecap='round'/%3E%3Cpath%20d='M16%2013.6%20L16%2023'%20fill='none'%20stroke='%23e0a83c'%20stroke-width='1.8'%20stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Самописец — фанатский справочник</title>
 <style>
 #crumbs{display:none;padding:4px 2px 2px;font-size:11px}
@@ -70,7 +70,7 @@ p{margin:8px 0}
 .blk,.syn,.film,.tl-item{box-shadow:0 1px 0 rgba(0,0,0,.45)}
 .blk h4{margin-top:0}
   .blk > h4 + p{margin-top:2px}
-  .tbtn-mini{padding:3px 9px;font-size:11px}
+  .tbtn-mini{padding:3px 9px;font-size:11px;min-height:24px;box-sizing:border-box}
 .badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:var(--r-l);letter-spacing:1px;vertical-align:middle}
 .b1{background:rgba(79,208,122,.15);color:var(--bad1);border:1px solid rgba(79,208,122,.4)}
 .b2{background:rgba(224,168,60,.12);color:var(--bad2);border:1px solid rgba(224,168,60,.4)}
@@ -231,17 +231,26 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 .mst-work{color:var(--bad2)}
 .mst-pri{color:var(--bad1);font-weight:700}
 .mst-na{color:var(--dim)}
+.mst-got{color:var(--acc)}
 .mref{display:inline-block;font-size:11px;color:var(--dim);margin-left:7px}
 @media(max-width:700px){.matlist li{padding:7px 8px}}
+
+/* WEB-пакет 1 (v3.14): копирование ссылок + тач-цели */
+.cpy{background:none;border:1px solid var(--line);color:var(--acc);cursor:pointer;border-radius:var(--r-s);font-size:11px;padding:2px 8px;letter-spacing:.4px;vertical-align:middle}
+.cpy:hover{border-color:var(--acc)}
+.cpy-mini{background:none;border:0;color:var(--acc);cursor:pointer;font-size:11px;padding:2px 6px;opacity:.55;vertical-align:middle}
+.cpy-mini:hover{opacity:1}
+.cpy-mini:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media (pointer:coarse){.tbtn{min-height:44px;box-sizing:border-box}.tbtn-mini,.cpy-mini{min-height:44px;padding:6px 12px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
 
 <header>
-<div class="hrow"><svg class="wy" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 11 L11.4 22 L16 13.6 L20.6 22 L24 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 13.6 L16 23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h1>САМОПИСЕЦ</h1></div>
+<div class="hrow"><svg class="wy" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 11 L11.4 22 L16 13.6 L20.6 22 L24 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 13.6 L16 23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h1>WEYLAND-YUTANI // АРХИВ</h1></div>
 <div class="sub1">СПРАВОЧНИК ПО КАНОНУ Э. Э. К. ГАСКЕ // ВНУТРЕННИЙ ДОСТУП: УРОВЕНЬ 4</div>
-<div class="sub1">СБОРКА v3.12 · 25.12.2026 // каноническая копия</div>
+<div class="sub1">СБОРКА v3.14 · 26.12.2026 // каноническая копия</div>
 <select id="navJump" class="navjump" aria-label="Быстрый переход к разделу"><option value="" disabled selected>РАЗДЕЛ…</option><optgroup label="СТАРТ"><option value="tab-start">СТАРТ</option></optgroup><optgroup label="КАНОН"><option value="tab-kanon">КАНОН</option><option value="tab-urovni">УРОВНИ</option><option value="tab-chron">ХРОНОЛОГИЯ</option></optgroup><optgroup label="ЗНАНИЕ"><option value="tab-xeno">КСЕНОМОРФЫ</option><option value="tab-frac">ФРАКЦИИ</option><option value="tab-synth">СИНТЕТЫ</option><option value="tab-loc">ЛОКАЦИИ</option><option value="tab-char">ПЕРСОНАЖИ</option><option value="tab-tech">ТЕХНИКА</option></optgroup><optgroup label="МЕДИА"><option value="tab-media">МЕДИА</option><option value="tab-games">ИГРЫ</option><option value="tab-films">ФИЛЬМЫ</option><option value="tab-mat">МАТЕРИАЛЫ</option></optgroup><optgroup label="НРИ"><option value="tab-rpg">НРИ</option></optgroup><optgroup label="СИСТЕМА"><option value="tab-method">МЕТОД</option><option value="tab-src">ИСТОЧНИКИ</option></optgroup></select>
 <nav id="mainnav" role="tablist" aria-label="Разделы архива">
 <button class="tbtn" data-pane="tab-start" role="tab" aria-selected="false">СТАРТ</button>
@@ -732,7 +741,7 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 <div class="blk"><h4>УРОВЕНЬ 2 — Канон до пересмотра</h4><p>«Канон, пока Ридли Скотт или другой продюсер не подбросит кривую». RPG-линейка Free League, справочники, романы Titan, свежие комиксы Dark Horse, Fireteam Elite, Dark Descent, короткометражки к 40-летию.</p></div>
 <div class="blk"><h4>УРОВЕНЬ 3 — Канон с шероховатостями</h4><p>Противоречия объясняются как слухи или ошибки очевидцев. Пример — Aliens: Colonial Marines: существа и технологии каноничны, сюжет — нет. Сюда же новеллизации и сайт Weyland Industries.</p></div>
 <div class="blk"><h4>МИФЫ И ЛЕГЕНДЫ — Барный канон</h4><p>«Может быть, происходило, а может быть, и нет» — но локации существуют. Старые романы и комиксы Dark Horse, аркадные игры, нереализованные сценарии, настолки, линейки Fire and Stone и Life and Death, арт-буки, серия игрушек Kenner.</p></div>
-<div class="blk"><h4>СОВА НА ГЛОБУСЕ — Притянутый канон</h4><p>«Никогда не будет официальным», но вписывается, если прищуриться: «Бегущий по лезвию», «Бегущий по лезвию 2049» и «Солдат» — та же корпоративная эстетика, другая вселенная. («Чужой: Земля» — альтернативная линия, вне канона: см. сводку ниже.)</p></div>
+<div class="blk"><h4>СОВА НА ГЛОБУСЕ — Притянутый канон</h4><p>«Никогда не будет официальным», но вписывается, если прищуриться: «Бегущий по лезвию», «Бегущий по лезвию 2049», «Солдат» и «Аутлэндер» (Outland, 1981) — та же корпоративная эстетика, другая вселенная. («Чужой: Земля» — альтернативная линия, вне канона: см. сводку ниже.)</p></div>
 <div class="blk"><h4>НЕКАНОН — За бортом</h4><p>Не связано со вселенной «Чужого», кроме тем и пасхалок: «Хищник», AVP, «Аватар», Firefly, Terminator, Alien 2: On Earth (1980), «Риддик», «Особь», «Нечто», «Живое», «Пандорум», «Солнечная буря» — и десятки других.</p></div>
 </section>
 
@@ -1042,24 +1051,27 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 
 <section id="tab-mat" class="pane hidden">
 <h2>Каталог материалов канона</h2>
-<div class="blk" data-canon="0"><p>Каталог произведений вселенной — перенесён из базы данных пользователя «Чужой-База данных» (25.12.2026): <span id="matCount">83</span> записи. Статусы — по БД («в работе», «временно не доступно»; комиксам статусы в БД не проставлены — прочерк). Пометки «реестр: УР.X» сопоставляют запись с реестром носителей МЕДИИ; «БД: канон X» — расхождение уровней БД и реестра (4 записи). Записи редактируются в режиме контроля. Сеть ссылок: 31 связь с реестром (прямые — имена записей, обратные — кнопки «В КАТАЛОГЕ: N»).</p></div>
-<div class="blk" data-canon="0"><h4><span class="badge b2">УР.2</span> Канон 2 — книги и справочники (15)</h4>
+<div class="blk" data-canon="0"><p>Каталог произведений вселенной — перенесён из базы данных пользователя «Чужой-База данных» (25.12.2026, дополнена 26.12.2026 по входящим): <span id="matCount">89</span> записи. Статусы — по БД («в работе», «временно не доступно»; комиксам статусы в БД не проставлены — прочерк); «копия получена» — по сверке входящих 26.12.2026 (21 запись). Пометки «реестр: УР.X» сопоставляют запись с реестром носителей МЕДИИ; «БД: канон X» — сверка с БД: 4 записи согласованы по Гаске (26.12.2026), расхождений не осталось. Записи редактируются в режиме контроля. Сеть ссылок: 31 связь с реестром (прямые — имена записей, обратные — кнопки «В КАТАЛОГЕ: N»).</p></div>
+<div class="blk" data-canon="0"><h4><span class="badge b2">УР.2</span> Канон 2 — книги и справочники (18)</h4>
 <ul class="matlist">
 <li id="mat-1" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-10">Alien: The Weyland-Yutani Report</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span></li>
-<li id="mat-2" data-canon="2"><strong>Alien: Covenant – Origins</strong><span class="mst mst-na">не доступно</span><span class="mref">в реестре не числится</span></li>
-<li id="mat-3" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: The Cold Forge</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span></li>
-<li id="mat-4" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Into Charybdis</a></strong><span class="mst mst-pri">в работе (приоритет)</span><span class="mref">реестр: УР.2</span><button class="tbtn tbtn-mini" data-go="tab-method" data-ref="term-22" title="Связанный термин реестра">В ТЕРМИНАХ: 1</button></li>
-<li id="mat-5" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Infiltrator</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span><button class="tbtn tbtn-mini" data-go="tab-method" data-ref="term-29" title="Связанный термин реестра">В ТЕРМИНАХ: 1</button></li>
-<li id="mat-6" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Aliens: Phalanx</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span><button class="tbtn tbtn-mini" data-go="tab-method" data-ref="term-30" title="Связанный термин реестра">В ТЕРМИНАХ: 1</button></li>
-<li id="mat-7" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Prototype</a></strong><span class="mst mst-work">в работе</span><span class="mref">реестр: УР.2</span></li>
-<li id="mat-8" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-18">Alien: Isolation novelization</a></strong><span class="mst mst-work">в работе</span><span class="mref">реестр: УР.3 · БД: канон 2</span></li>
-<li id="mat-9" data-canon="2"><strong>Alien: Echo</strong><span class="mst mst-na">не доступно</span><span class="mref">в реестре не числится</span></li>
-<li id="mat-10" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Colony War</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span></li>
-<li id="mat-11" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Inferno’s Fall</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span></li>
-<li id="mat-12" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Enemy of My Enemy</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span></li>
-<li id="mat-13" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-10">Aliens: Colonial Marines Technical Manual</a></strong><span class="mst mst-work">в работе (вторично)</span><span class="mref">реестр: УР.2</span></li>
-<li id="mat-14" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Seventh Circle</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span></li>
-<li id="mat-15" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Cult</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-2" data-canon="2"><strong>Alien: Covenant – Origins</strong><span class="mst mst-got">копия получена</span><span class="mref">в реестре не числится</span></li>
+<li id="mat-3" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: The Cold Forge</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-4" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Into Charybdis</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span><button class="tbtn tbtn-mini" data-go="tab-method" data-ref="term-22" title="Связанный термин реестра">В ТЕРМИНАХ: 1</button></li>
+<li id="mat-5" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Infiltrator</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span><button class="tbtn tbtn-mini" data-go="tab-method" data-ref="term-29" title="Связанный термин реестра">В ТЕРМИНАХ: 1</button></li>
+<li id="mat-6" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Aliens: Phalanx</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span><button class="tbtn tbtn-mini" data-go="tab-method" data-ref="term-30" title="Связанный термин реестра">В ТЕРМИНАХ: 1</button></li>
+<li id="mat-7" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Prototype</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-8" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-18">Alien: Isolation novelization</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2 · БД: канон 2</span></li>
+<li id="mat-9" data-canon="2"><strong>Alien: Echo</strong><span class="mst mst-got">копия получена</span><span class="mref">в реестре не числится</span></li>
+<li id="mat-10" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Colony War</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-11" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Inferno’s Fall</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-12" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Enemy of My Enemy</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-13" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-10">Aliens: Colonial Marines Technical Manual</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-14" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Seventh Circle</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-15" data-canon="2"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Cult</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.2</span></li>
+<li id="mat-85" data-canon="2"><strong>Alien: Perfect Organisms</strong><span class="mst mst-got">копия получена</span><span class="mref">в реестре не числится</span></li>
+<li id="mat-86" data-canon="2"><strong>Alien: Uncivil War</strong><span class="mst mst-got">копия получена</span><span class="mref">в реестре не числится</span></li>
+<li id="mat-87" data-canon="2"><strong>Aliens: Vasquez</strong><span class="mst mst-got">копия получена</span><span class="mref">в реестре не числится</span></li>
 </ul></div>
 <div class="blk" data-canon="0"><h4><span class="badge b2">УР.2</span> Канон 2 — комиксы (5)</h4>
 <ul class="matlist">
@@ -1075,17 +1087,17 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 <li id="mat-22" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-18">Aliens novelization</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.3</span></li>
 <li id="mat-23" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-18">Alien 3 novelization</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.3</span></li>
 <li id="mat-24" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-18">Alien: Resurrection novelization</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.3</span></li>
-<li id="mat-25" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-18">Alien: Covenant novelization</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.3</span></li>
+<li id="mat-25" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-18">Alien: Covenant novelization</a></strong><span class="mst mst-got">копия получена</span><span class="mref">реестр: УР.3</span></li>
 <li id="mat-26" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-18">Prometheus novelization</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.3</span></li>
-<li id="mat-27" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Out of the Shadows</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2 · БД: канон 3</span><button class="tbtn tbtn-mini" data-go="tab-method" data-ref="term-30" title="Связанный термин реестра">В ТЕРМИНАХ: 1</button></li>
-<li id="mat-28" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Sea of Sorrows</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.2 · БД: канон 3</span></li>
+<li id="mat-27" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Out of the Shadows</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.3 · БД: канон 3</span><button class="tbtn tbtn-mini" data-go="tab-method" data-ref="term-30" title="Связанный термин реестра">В ТЕРМИНАХ: 1</button></li>
+<li id="mat-28" data-canon="3"><strong><a class="int" data-go="tab-media" data-ref="carr-16">Alien: Sea of Sorrows</a></strong><span class="mst mst-na">не доступно</span><span class="mref">реестр: УР.3 · БД: канон 3</span></li>
 <li id="mat-29" data-canon="3"><strong>Alien: River of Pain</strong><span class="mst mst-na">не доступно</span><span class="mref">Titan-хронология; в реестре не перечислен · БД: канон 3</span></li>
 </ul></div>
 <div class="blk" data-canon="0"><h4><span class="badge b3">УР.3</span> Канон 3 — комиксы (1)</h4>
 <ul class="matlist">
 <li id="mat-30" data-canon="3"><strong>Alien: Descendant</strong><span class="mst mst-na">—</span><span class="mref">в реестре не числится</span></li>
 </ul></div>
-<div class="blk" data-canon="0"><h4><span class="badge b4">УР.4</span> Барный канон — мифы и легенды (53)</h4>
+<div class="blk" data-canon="0"><h4><span class="badge b4">УР.4</span> Барный канон — мифы и легенды (55)</h4>
 <ul class="matlist">
 <li id="mat-31" data-canon="4"><strong>Operation: Aliens</strong><span class="mst mst-na">—</span><span class="mref">в реестре не числится</span></li>
 <li id="mat-32" data-canon="4"><strong>Aliens: Field Report</strong><span class="mst mst-na">—</span><span class="mref">в реестре не числится</span></li>
@@ -1140,6 +1152,11 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 <li id="mat-81" data-canon="4"><strong>Aliens: Wraith</strong><span class="mst mst-na">—</span><span class="mref">в реестре не числится</span></li>
 <li id="mat-82" data-canon="4"><strong>Aliens: Dark Horse Presents</strong><span class="mst mst-na">—</span><span class="mref">в реестре не числится</span></li>
 <li id="mat-83" data-canon="4"><strong>Aliens: Dark Horse Insider</strong><span class="mst mst-na">—</span><span class="mref">в реестре не числится</span></li>
+<li id="mat-84" data-canon="4"><strong>Aliens: Bishop (T. R. Napper)</strong><span class="mst mst-got">копия получена</span><span class="mref">в реестре не числится · в БД: 1-я запись барного канона</span></li>
+<li id="mat-88" data-canon="4"><strong>Aliens: Bug Hunt (рус. «Чужие. Охота на жуков»)</strong><span class="mst mst-got">копия получена</span><span class="mref">в реестре не числится · каноничность внутри антологии неоднородна</span></li>
+</ul></div>
+<div class="blk" data-canon="0"><h4>Вне уровней — справочники (1)</h4><ul class="matlist">
+<li id="mat-89" data-canon="0"><strong>Чужой. Легендарное коллекционное издание (Эксмо)</strong><span class="mst mst-got">копия получена</span><span class="mref">making-of справочник; вне уровней канона</span></li>
 </ul></div>
 </section>
 
@@ -1261,7 +1278,8 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 </div>
 
 
-<div class="blk" data-nodash="1"><h4>Журнал сборки</h4><ul><li><strong>v3.12 (25.12.2026)</strong> — C1 «сеть из событий на карточки», этап 1: 5 новых связок — 2023 (TED) → Питер Уэйланд; 2103 → USCSS «Ковенант»; 2104 «протоморф» → xen-6; 2109 «Кронос» → tech-cronus (карточка «Крон»); 2140 «Севастополь» → карточка. Карточные ссылки событий: data-techid 20→22, data-charid 14→15, data-locgo 19→20, первая ссылка из событий на ксеноморфов (xen-6). Спорные события без карточек-целей (Александрия, Тяньцзинь, «Пионер», «Отаго», «Chariot», Атагина, ИТМ/СПН) не линкованы. Механика без правок JS. Смоук 152/152 (qa_smoke v40: TX23; EXPECT: evTech 22, evChar 15, evLoc 20, evXeno 1; TX9 заголовок без числа). 642 642 Б.</li>
+<div class="blk" data-nodash="1"><h4>Журнал сборки</h4><ul><li><strong>v3.14 (26.12.2026)</strong> — WEB-пакет 1 качества жизни (qa v43; смоук без регресса): WEB-1 deep links — глобальная кнопка «КОПИРОВАТЬ ССЫЛКУ» в панели режима контроля + мини-звенья у карточек и записей каталога (инъекция идемпотентна: при загрузке и в каждом recount); ссылка строится формулой hash-навигации (вкладка → элемент), Clipboard API с фолбэком execCommand, тост «Ссылка скопирована». WEB-2 og-мета (title/description/type/url/site_name/image + twitter:card) и og-image.png (1200×630) — картинка заливается в репозиторий рядом с index.html. WEB-3 аудит контраста: замеры WCAG AA — минимум 5.44:1 (dim на panel2), все статусы статусов проходят, правки не потребовались. WEB-4 тач-цели: .tbtn-mini → min-height 24px (AA-норма 2.5.8 для инлайн-целей), @media (pointer:coarse) → min-height 44px у .tbtn/.tbtn-mini/.cpy-mini (AAA-уровень на устройствах с грубым указателем); фокус-стили уже соответствуют (глобальный :focus-visible). APP_VER 3.13→3.14.</li><li><strong>v3.13 (26.12.2026)</strong> — Сверка входящих + каталогизация. 4 правки уровней: mat-8 Isolation novelization реестр УР.3 → УР.2 (по Гаске, решение 26.12), mat-27 Out of the Shadows и mat-28 Sea of Sorrows реестр УР.2 → УР.3; mat-29 River of Pain согласуется с Гаске — без правки. Новые записи: mat-84 Aliens: Bishop (T. R. Napper) — барный (в БД первая запись барного канона, в каталоге отсутствовал — пропуск каталогизации устранён), mat-85 Perfect Organisms, mat-86 Uncivil War, mat-87 Vasquez (все УР.2), mat-88 Aliens: Bug Hunt (рус. «Чужие. Охота на жуков») — барный с пометкой о неоднородности каноничности внутри антологии, mat-89 «Чужой. Легендарное коллекционное издание» (Эксмо) — вне уровней (making-of справочник). Статус «копия получена» (mst-got, CSS var(--acc)) у 21 записи: 14 К2-книг (mat-2..15), Covenant novelization (mat-25), Bishop, Perfect Organisms, Uncivil War, Vasquez, Bug Hunt, Легендарное издание. matCount 83 → 89: К2 книги 15 → 18, барный 53 → 55, вне уровней +1. Расхождения БД↔реестра сняты (4 записи согласованы). term-28: этимология фульфреммен подтверждена рус. изданием «Эхо» (сноска «Загрей») — открытый вопрос снят. Сова на глобусе: + «Аутлэндер» (Outland, 1981). Механика без правок JS. Смоук 152/152 (qa_smoke v42: EXPECT mats 89, matC2 23, matC4 55, matC0 1; MA2/MA3/MA4/MA5/MA7 и SX2 обновлены — SX2 V4: уникальные id mat-N без монотонности, т.к. новые записи дописаны в конец секций; бренд-набор qa_smoke v42 brand — P8/A1 под «Самописец»). 646 774 Б.</li>
+<li><strong>v3.12 (25.12.2026)</strong> — C1 «сеть из событий на карточки», этап 1: 5 новых связок — 2023 (TED) → Питер Уэйланд; 2103 → USCSS «Ковенант»; 2104 «протоморф» → xen-6; 2109 «Кронос» → tech-cronus (карточка «Крон»); 2140 «Севастополь» → карточка. Карточные ссылки событий: data-techid 20→22, data-charid 14→15, data-locgo 19→20, первая ссылка из событий на ксеноморфов (xen-6). Спорные события без карточек-целей (Александрия, Тяньцзинь, «Пионер», «Отаго», «Chariot», Атагина, ИТМ/СПН) не линкованы. Механика без правок JS. Смоук 152/152 (qa_smoke v40: TX23; EXPECT: evTech 22, evChar 15, evLoc 20, evXeno 1; TX9 заголовок без числа). 642 642 Б.</li>
 <li><strong>v3.11 (25.12.2026)</strong> — W18 «Чистка дашборда»: описательные блоки, не являющиеся вопросами, пометлены data-nodash="1" (СТАТУС СБОРКИ в НАЧАЛЕ, «1а. Сторонние локализации (заимствования)», «Занятые переводы», «4. Единый формат сносок», «5а. Пакеты сверок М9 (итог)», сам блок openDash) — дашборд открытых вопросов: 28 → 22 действительных позиций (реестр: 6 без изменений). Механика buildDash не менялась — используется существующий data-nodash. Смоук 151/151 (qa_smoke v38: счётчик дашборда в тестах обновлён). 641 641 Б.</li>
 <li><strong>v3.10 (25.12.2026)</strong> — H1 «Сеть источников»: клик по тегу источника в событиях, карточках, каталоге и носителях открывает панель ИСТОЧНИКИ и подсвечивает строку (data-go="tab-src" + data-ref="src-N"; механика без правок JS — общая обработка data-go+data-ref). В tab-src добавлен блок «Сноски-источники: расшифровка тегов», 14 строк id src-…: метаданные только из уже свёренных мест (CMOM ENG 360 стр., рус. издание не вышло; BBW EE 24.11.2026, 256 стр., $44.99, ISBN 9789190079003; ядро 2019 и рус. издание Студии 101, 2023; EE 2025; RP [OEF] 2025 — Part I of the Jeremiah Saga; ТМ — Lee Brimmicombe-Wood); веб-источники (Xenopedia, AvP Central, пресса) — вспомогательные, не канон-носители. Связано 378 тег-вхождений в 11 секциях (tab-method, журнал и tab-src не линкуются). Смоук 151/151 (qa_smoke v37: TX21–TX22). 640 470 Б.</li>
 <li><strong>v3.09 (25.12.2026)</strong> — Верификация спорных связей реестра терминов (веб-сверка Xenopedia/AvP Central/Free League + копия Rapture Protocol <a class="int src-link" data-go="tab-src" data-ref="src-rp">[OEF]</a>). Подтверждено и связано: term-4 «Chariot of the Gods» → сценарий «Колесница богов» подвкладки СЦЕНАРИИ (id rpg-chofg; в EE сценарий переименован в «Колесница ангелов» — сверено ранее); term-13 «8 Eta Boötis A III» → Тяньцзиньская кампания 2162 (locfind «8 Эта Волопаса»): колония Tientsin на планете 8 Eta Boötis A III, восстание СПН 2162 <a class="int src-link" data-go="tab-src" data-ref="src-xeno">[Xenopedia; AvPC]</a>; LV-426 с этой планетой НЕ связан (спутник Calpamos в Zeta 2 Reticuli — разведка v3.07 подтверждена). Снята связка term-28 «Perfect Organisms» → событие 2199 (роман Titan): термин описывает фульфремменов BBW, событие — отдельный роман, совпадение имён ложно. Итог сети: 25 a.int[data-ref] + 14 a[data-locfind] в 30 строках; 16 обратных кнопок «В ТЕРМИНАХ». Остатки: term-28 — этимология «шведское» (запись сборки) против «англосаксонское» <a class="int src-link" data-go="tab-src" data-ref="src-xeno">[Xenopedia]</a> — копия BBW недоступна, решение пользователя; term-32: RP <a class="int src-link" data-go="tab-src" data-ref="src-rp">[OEF]</a> подтверждает 2185 (Jeremiah VI, «Fidanza», 289 Hydrae), «16 лет до событий» в копии не найдено — 2169 не подтверждён; «Загрей» подтверждён рус. изданием (джунгли Загрея, львиные черви). Смоук 149/149 (qa_smoke v36: TX19–TX20 новые, TX3/TX14/TX7/TX17/AA3 обновлены). 611 609 Б.</li>
@@ -1726,7 +1744,7 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 <tr id="term-25"><td><a class="int" data-locfind="Загреус">Operation Leading Edge / Zagreus</a></td><td>Операция «Загреус»</td><td>Загрей — орфический Дионис, «дважды рождённый»; планета-джунгли, дом львиного червя (рус. издание, стр. 319/323); Operation Leading Edge — вторая часть «Саги о Джеремайе» (Rapture Protocol — первая): анонс 17.06.2026, релиз 08.12.2026 (print/PDF/Foundry) — по пресс-релизу Free League и обзору ikawogi (09.12.2026); Шипп пережила вспышку на Загрее 2172 как подросток (роман Alien: Echo), первое боевое назначение — «Катанга» капралом (AvP Central)</td><td>Сверено 23.12.2026: в СМ и BBW (оригинал) «Загреус» и Operation Leading Edge не упоминаются (проверено 23.12.2026); год и релиз Leading Edge — по анонсу/пресс-релизу Free League (релиз 08.12.2026, сверено 24.12.2026); линия Шипп — по AvP Central (Echo → Катанга → «Шакалы» → Endeavor → генерал 2207); транскрипция «Загрей» — по рус. изданию (стр. 323)</td></tr>
 <tr id="term-26"><td><a class="int" data-locfind="Иапет">Iapetus protocols</a></td><td>Протоколы «Иапет»</td><td>Иапет — титан, отец Атланта и Прометея; протоколы приняты Империей Трёх Миров в 2163 году — одно из условий: отказ от военизированных огнемётных средств (Type 99 Incinerator); упомянуты в Fireteam Elite. Связь с багбойским мятежом: в справочнике морпехов и BBW протоколы «Иапет» не упоминаются (проверено 23.12.2026)</td><td>Сверено 23.12.2026 — Xenopedia (Iapetus Protocols): 2163, Трёхмирная империя, запрет огнемётов; связь с мятежом не подтверждена копиями изданий (проверено 23.12.2026)</td></tr>
 <tr id="term-27"><td>bagboy</td><td>Багбой</td><td>Шахтёр-лифтёр Линны-349; по Xenopedia: Linna 349 — колония Империи Трёх Миров, мятеж 2174 (лидер Шейн Болтон), вдохновлённый австралийским восстанием против 3WE; «носильщик мешков» — самоирония рабочих профессий; справочник морпехов: мятежники уничижительно «Bug Boys» (стр. 36), оружие мятежников — от неустановленного источника (ОА-разведка указывает на Hyperdyne)</td><td>Сверено 23.12.2026: контекст и прозвище «Bug Boys» по СМ (стр. 36); написание bagboy — по BBW EE (копии нет)</td></tr>
-<tr id="term-28"><td>Perfect Organisms</td><td>Совершенные организмы</td><td>Фульфреммен (fulfremmen): шведское «полный/совершенный человек» — корпоративный идеал синтетики и биологии в одном</td><td>Смысловой перевод — подтверждено по BBW</td></tr>
+<tr id="term-28"><td>Perfect Organisms</td><td>Совершенные организмы</td><td>Фульфреммен (fulfremmen): шведское «полный/совершенный человек» — корпоративный идеал синтетики и биологии в одном</td><td>Смысловой перевод — подтверждено по BBW; этимология подтверждена рус. изданием «Эхо» (сноска «Загрей») — вопрос снят 26.12.2026</td></tr>
 <tr id="term-29"><td><a class="int" data-go="tab-mat" data-ref="mat-5">Aliens: Infiltrator</a></td><td>Чужой: Лазутчик</td><td>«Лазутчик» — проникающий разведчик; официальный приквел Fireteam Elite (станция «Пала»)</td><td>Смысловой перевод — подтверждено как рабочий; официального русского издания нет</td></tr>
 <tr id="term-30"><td><a class="int" data-go="tab-mat" data-ref="mat-27">Sea of Sorrows</a> / <a class="int" data-go="tab-mat" data-ref="mat-6">Phalanx</a> / From the Shadows</td><td>Море печали / Фаланга / Из теней</td><td>Официальные названия русских изданий АСТ — берём как есть</td><td>Подтверждено по АСТ</td></tr>
 <tr id="term-31"><td><a class="int" data-go="tab-loc" data-ref="loc-lv895">Катанга (орбитальный нефтепереработчик)</a></td><td>—</td><td>Один объект: нефтепереработчик KinEtat (после санкций за «Гиадские восстания» куплен Seegson в 2174-м, переоборудован под крекинг льда, Working Joe, Средний Рим); осада 2177 — спасение выживших (капрал Оливия Шипп, USS «Тайфун»); «затопление» — фикция Deep Void (генерал Делила Вон), объект передан Weyland-Yutani как «муравейник»; в январе 2202 отбуксирован в орбиту LV-895 кораблём «Сан-Лоренцо» (Fireteam Elite; Xenopedia)</td><td>Сверено 25.12.2026: Xenopedia (Katanga) — один объект; пересмотр v2.11–2.13, связь с LV-410 снята</td></tr>
@@ -1828,7 +1846,7 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 <div id="ctrlPanel" class="hidden">
 <h4 style="margin:0 0 6px;color:var(--acc2)">РЕЖИМ КОНТРОЛЯ</h4>
 <button id="btnSave">СОХРАНИТЬ</button>
-<button id="btnExport">ЭКСПОРТ HTML</button>
+<button id="btnExport">ЭКСПОРТ HTML</button><button id="btnLink" aria-label="Копировать ссылку на открытый раздел">КОПИРОВАТЬ ССЫЛКУ</button>
 <button id="btnSample">ЭКСПОРТ ВЫБОРКИ</button>
 <div id="sampleHint" class="small dim" style="display:none" role="note">Для выборки: включите фильтры (канон, тема, годы) или поставьте закладки — экспорт соберёт только видимое.</div>
 <button id="btnReset">СБРОС ПРАВОК</button>
@@ -1848,7 +1866,7 @@ body.control [contenteditable]{outline:1px dashed rgba(88,194,201,.35);outline-o
 <script id="app">
 (function(){
 var main = document.getElementById('main');
-var APP_VER = '3.12';
+var APP_VER = '3.14';
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 var saveKey = 'wyArchive';
 var hashNav = false;
@@ -1892,6 +1910,64 @@ function fromHash(){
   if(el) flash(el);
   return true;
 }
+
+/* ---------- WEB-1: копирование ссылок (v3.14) ---------- */
+function chainHashFor(el){
+  var chain = [], p = el;
+  while(p && p !== main){ if(p.id) chain.unshift(p); p = p.parentElement; }
+  if(el.id && chain[chain.length-1] !== el) chain.push(el);
+  return '#' + chain.map(function(x){ return x.id.replace(/^tab-/,''); }).join('/');
+}
+function legacyCopy(text, done){
+  try{
+    if(typeof document.execCommand === 'function'){
+      var ta = document.createElement('textarea'); ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      if(ok){ done(); return; }
+    }
+  }catch(e){}
+  try{ showToast('Адрес: ' + text, true); }catch(e){}
+}
+function copyCurrent(btn){
+  var target = btn.getAttribute('data-id');
+  var h = null;
+  if(target && document.getElementById(target)){ h = chainHashFor(document.getElementById(target)); }
+  else if(location.hash && location.hash.length > 1){ h = location.hash; }
+  var url = h ? location.href.split('#')[0] + h : location.href;
+  var done = function(){ showToast('Ссылка скопирована'); };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ legacyCopy(url, done); });
+      return;
+    }
+  }catch(e){}
+  legacyCopy(url, done);
+}
+function ensureCopyBtns(){
+  var sel = 'main .loc-card, main .char-card, main .tech-card, main li[data-canon]';
+  qa(sel).forEach(function(el){
+    if(el.getAttribute('data-cpy')) return;
+    var h4 = el.querySelector('h4');
+    if(!h4 && el.tagName === 'LI'){ h4 = el.querySelector('strong'); }
+    if(!h4) return;
+    el.setAttribute('data-cpy','1');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cpy-mini'; b.textContent = '\u29c9';
+    b.setAttribute('aria-label','Копировать ссылку на «' + (h4.textContent || '').trim().slice(0,60) + '»');
+    b.setAttribute('data-id', el.id || '');
+    h4.appendChild(b);
+  });
+}
+document.addEventListener('click', function(ev){
+  var tgt = ev.target;
+  var btn = tgt && tgt.closest ? (tgt.closest('.cpy-mini') || tgt.closest('#btnLink')) : null;
+  if(!btn) return;
+  ev.preventDefault();
+  copyCurrent(btn);
+});
 
 /* ---------- pane switching ---------- */
 function crumbName(el){
@@ -2770,7 +2846,7 @@ window.addEventListener('resize', syncTheadTop);
   window.addEventListener('beforeprint', function(){ printStates = qa('details').map(function(dd){ return dd.open; }); qa('details').forEach(function(dd){ dd.open = true; }); });
   window.addEventListener('afterprint', function(){ qa('details').forEach(function(dd, i){ dd.open = printStates[i]; }); printStates = []; });
   var subEls = document.querySelectorAll('.sub1');
-  for(var i = 0; i < subEls.length; i++){ if(subEls[i].textContent.indexOf('СБОРКА') === 0){ subEls[i].textContent = 'СБОРКА v' + APP_VER + ' \u00b7 25.12.2026 // каноническая копия'; break; } }
+  for(var i = 0; i < subEls.length; i++){ if(subEls[i].textContent.indexOf('СБОРКА') === 0){ subEls[i].textContent = 'СБОРКА v' + APP_VER + ' \u00b7 26.12.2026 // каноническая копия'; break; } }
   var navEl = document.getElementById('mainnav'); if(navEl && window.matchMedia && window.matchMedia('(min-width:1024px)').matches){ navEl.parentNode.removeChild(navEl); document.body.insertBefore(navEl, document.body.firstChild); navEl.classList.add('stuck'); }
   var wasRestored = restore();
 main.innerHTML = wrapSrc(main.innerHTML);
@@ -3228,7 +3304,7 @@ function buildGl(){
 }
 /* автосчётчики реестров (v2.5): числа в подписях больше не устаревают */
 function recount(){
-  var md = document.getElementById('tab-media');
+  ensureCopyBtns();  var md = document.getElementById('tab-media');
   if(md){
     var n = 0;
     var blocks = md.querySelectorAll('.blk');
@@ -3331,6 +3407,7 @@ if(!etalonHtml){ etalonHtml = snapHtml(); localStorage.setItem(saveKey + '-etalo
 if(!wasRestored && !fromHash()){
   openPane(localStorage.getItem(saveKey) ? 'tab-kanon' : 'tab-start');
 }
+ensureCopyBtns();
 /* кнопка «наверх» (v2.6) */
 var topBtn = document.getElementById('toTop');
 if(topBtn){
