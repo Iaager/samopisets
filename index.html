@@ -300,6 +300,16 @@ body.nav-open #mainnav{transform:translateX(0)}
   body.nav-open .navscrim{opacity:1;pointer-events:auto}
 }
 @media (min-width:941px){ .navscrim{display:none} }
+/* РЕДАКЦИЯ (Ф2: вкладки news/gallery, клиентский рендер из data/*.json) */
+.edit-lead{color:var(--dim);font-size:var(--fs-small);margin:8px 0 12px}
+.edit-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:10px 0;overflow-wrap:break-word}
+.edit-item h3{margin:2px 0 6px;font-size:17px;line-height:1.35}
+.edit-meta{display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.05em;margin-bottom:6px;align-items:center}
+.edit-tag{border:1px solid var(--line);border-radius:var(--r-s);padding:1px 7px;white-space:nowrap}
+.edit-tag-warn{color:var(--bad2);border-color:var(--bad2)}
+.edit-item img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);margin:8px 0;display:block}
+.edit-attr{color:var(--dim);font-size:var(--fs-small);margin:4px 0}
+.edit-empty{color:var(--dim);font-style:italic}
 </style>
 </head>
 <body>
@@ -308,8 +318,8 @@ body.nav-open #mainnav{transform:translateX(0)}
 <header>
 <div class="hrow"><svg class="wy" viewBox="0 0 722 208" width="69" height="20" aria-hidden="true" role="img" aria-label="Эмблема Weyland-Yutani"><path d="M 2.05,2.37 L 160.05,208.07 L 259.23,208.07 L 362.13,66.67 L 462.63,208.07 L 554.47,208.07 L 722.07,2.37 L 619.17,2.37 L 516.27,143.77 L 413.37,2.37 L 310.47,2.37 L 207.57,143.77 L 104.67,2.37 L 1.77,2.37 L 2.05,2.37" fill="currentColor"/><path d="M 293.45,208.37 L 430.55,208.37 L 361.34,104.57 L 293.4,208.37 L 293.45,208.37" fill="currentColor" fill-opacity=".38"/><path d="M 447.75,2.37 L 584.85,2.37 L 516.28,105.27 L 447.71,2.37 L 447.75,2.37" fill="currentColor" fill-opacity=".38"/><path d="M 139.15,2.37 L 276.25,2.37 L 207.68,105.27 L 139.11,2.37 L 139.15,2.37" fill="currentColor" fill-opacity=".38"/></svg><h1>WEYLAND-YUTANI // САМОПИСЕЦ</h1><button id="navToggle" class="tbtn" aria-expanded="false" aria-controls="mainnav" aria-label="Показать меню">≡ МЕНЮ</button></div>
 <div class="sub1">СПРАВОЧНИК ПО КАНОНУ Э. Э. К. ГАСКЕ // ПРОЕКТ АРХИВАЦИИ WEYLAND-YUTANI // ВНУТРЕННИЙ ДОСТУП: УРОВЕНЬ 4</div>
-<div class="sub1">СБОРКА v3.34 · 28.12.2026 // каноническая копия</div>
-<select id="navJump" class="navjump" aria-label="Быстрый переход к разделу"><option value="" disabled selected>РАЗДЕЛ…</option><optgroup label="СТАРТ"><option value="tab-start">СТАРТ</option></optgroup><optgroup label="КАНОН"><option value="tab-kanon">КАНОН</option><option value="tab-urovni">УРОВНИ</option><option value="tab-chron">ХРОНОЛОГИЯ</option></optgroup><optgroup label="ЗНАНИЕ"><option value="tab-xeno">КСЕНОМОРФЫ</option><option value="tab-frac">ФРАКЦИИ</option><option value="tab-synth">СИНТЕТЫ</option><option value="tab-loc">ЛОКАЦИИ</option><option value="tab-char">ПЕРСОНАЖИ</option><option value="tab-tech">ТЕХНИКА</option></optgroup><optgroup label="МЕДИА"><option value="tab-media">МЕДИА</option><option value="tab-games">ИГРЫ</option><option value="tab-films">ФИЛЬМЫ</option><option value="tab-mat">МАТЕРИАЛЫ</option></optgroup><optgroup label="НРИ"><option value="tab-rpg">НРИ</option></optgroup><optgroup label="СИСТЕМА"><option value="tab-method">МЕТОД</option><option value="tab-src">ИСТОЧНИКИ</option></optgroup></select>
+<div class="sub1">СБОРКА v3.35 · 28.12.2026 // каноническая копия</div>
+<select id="navJump" class="navjump" aria-label="Быстрый переход к разделу"><option value="" disabled selected>РАЗДЕЛ…</option><optgroup label="СТАРТ"><option value="tab-start">СТАРТ</option></optgroup><optgroup label="КАНОН"><option value="tab-kanon">КАНОН</option><option value="tab-urovni">УРОВНИ</option><option value="tab-chron">ХРОНОЛОГИЯ</option></optgroup><optgroup label="ЗНАНИЕ"><option value="tab-xeno">КСЕНОМОРФЫ</option><option value="tab-frac">ФРАКЦИИ</option><option value="tab-synth">СИНТЕТЫ</option><option value="tab-loc">ЛОКАЦИИ</option><option value="tab-char">ПЕРСОНАЖИ</option><option value="tab-tech">ТЕХНИКА</option></optgroup><optgroup label="МЕДИА"><option value="tab-media">МЕДИА</option><option value="tab-games">ИГРЫ</option><option value="tab-films">ФИЛЬМЫ</option><option value="tab-mat">МАТЕРИАЛЫ</option></optgroup><optgroup label="НРИ"><option value="tab-rpg">НРИ</option></optgroup><optgroup label="РЕДАКЦИЯ"><option value="tab-news">НОВОСТИ</option><option value="tab-gallery">ГАЛЕРЕЯ</option></optgroup><optgroup label="СИСТЕМА"><option value="tab-method">МЕТОД</option><option value="tab-src">ИСТОЧНИКИ</option></optgroup></select>
 <nav id="mainnav" role="tablist" aria-label="Разделы архива">
 <button class="tbtn" data-pane="tab-start" role="tab" aria-selected="false">СТАРТ</button>
 <div class="nav-themes">
@@ -345,6 +355,11 @@ body.nav-open #mainnav{transform:translateX(0)}
 <button class="nav-grp" data-grp="g-rpg" aria-expanded="false" aria-controls="g-rpg">НРИ</button>
 <div class="nav-grp-list" id="g-rpg" hidden>
 <button class="tbtn" data-pane="tab-rpg" role="tab" aria-selected="false">НРИ</button>
+</div>
+<button class="nav-grp" data-grp="g-edit" aria-expanded="false" aria-controls="g-edit">РЕДАКЦИЯ</button>
+<div class="nav-grp-list" id="g-edit" hidden>
+<button class="tbtn" data-pane="tab-news" role="tab" aria-selected="false">НОВОСТИ</button>
+<button class="tbtn" data-pane="tab-gallery" role="tab" aria-selected="false">ГАЛЕРЕЯ</button>
 </div>
 <button class="nav-grp" data-grp="g-syst" aria-expanded="false" aria-controls="g-syst">СИСТЕМА</button>
 <div class="nav-grp-list" id="g-syst" hidden>
@@ -1360,7 +1375,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 </div>
 
 
-<div class="blk" data-nodash="1"><h4>Журнал сборки</h4><ul><li><strong>v3.34 (28.12.2026)</strong> — UX-релиз по отчёту improvements/research-ux-intuition.md (аудит навигации, 7 находок): Р1 — универсальные крошки: строка «◀ НАЗАД · откуда-пришли → текущая» показывается на всех вкладках (механика fillCrumbs расширена; вложенные цепочки сохранены), клик по крошке «откуда» — возврат одним тапом; Р2 — кнопка «◀ НАЗАД» (history.back, показывается при navDepth>0 — только когда есть внутренняя история; popstate декрементирует); Р3 — document.title = «{вкладка} — Самописец» (читаемая история браузера); Р4 — постоянный маркер цели перехода .hl-pin (пунктирная рамка, снимается при следующем переходе), в печати рамка снята; diff-механика не считает крошки правкой (idDiff исключает #crumbs — навигационный динамический сегмент). UX-6 (меню при hash-входе) — решение не внесено. qa v63: EXPECT без изменений (backBtns 17, tbtnMini 76, qBtns 8), CR9 → 3.34, +UXN1–UXN4 (крошки/возврат/title/маркер).</li>
+<div class="blk" data-nodash="1"><h4>Журнал сборки</h4><ul><li><strong>v3.35 (28.12.2026)</strong> — Ф2 РЕДАКЦИЯ (исслед. research-life-quality.md): вкладки НОВОСТИ и ГАЛЕРЕЯ в каноне (группа «РЕДАКЦИЯ» mainnav + navJump), клиентский рендер из data/news.json и data/gallery.json (генерирует Action, только textContent, проверка протоколов картинок/ссылок, оффлайн-состояние при недоступной папке data/), idDiff исключает #newsList/#galleryList; отдельные news.html/gallery.html — fallback/прямые ссылки. qa v64: navBtns 19, grpBtns 6, navOpts 19, navGrps 7, CR9 → 3.35, +NQ1–NQ12 (мок fetch: рендер/экранирование script-onerror-javascript: SVG/протоколы, оффлайн/пустое состояние, крошки/title, EDITORIAL_STATE/EDITORIAL_RELOAD); смоук 299/299 rc=0.</li><li><strong>v3.34 (28.12.2026)</strong> — UX-релиз по отчёту improvements/research-ux-intuition.md (аудит навигации, 7 находок): Р1 — универсальные крошки: строка «◀ НАЗАД · откуда-пришли → текущая» показывается на всех вкладках (механика fillCrumbs расширена; вложенные цепочки сохранены), клик по крошке «откуда» — возврат одним тапом; Р2 — кнопка «◀ НАЗАД» (history.back, показывается при navDepth>0 — только когда есть внутренняя история; popstate декрементирует); Р3 — document.title = «{вкладка} — Самописец» (читаемая история браузера); Р4 — постоянный маркер цели перехода .hl-pin (пунктирная рамка, снимается при следующем переходе), в печати рамка снята; diff-механика не считает крошки правкой (idDiff исключает #crumbs — навигационный динамический сегмент). UX-6 (меню при hash-входе) — решение не внесено. qa v63: EXPECT без изменений (backBtns 17, tbtnMini 76, qBtns 8), CR9 → 3.34, +UXN1–UXN4 (крошки/возврат/title/маркер).</li>
 <li><strong>v3.33 (28.12.2026)</strong> — Ф2 (книги Titan), вторая партия: две цитаты — «Чужой: Изоляция» (Кит Р. А. ДеКандидо; АСТ, 2020, ISBN 978-5-17-118970-9; перевод Д. Приемышева и А. Тугушевой; 352 стр.) — переписка Эллен и Аманды (карточка Аманды; панель без ссылки на реестр — карточка Изоляции в реестре отсутствует) и «Aliens: Bishop» (T.R. Napper; Titan Books, hardback 05.12.2023, ISBN 978-1803364513; ebook ISBN 9781803364667; 496 стр.) — Майкл Бишоп о загрузке сознания в Мать (карточка Бишопа II, реестр carr-16). Тексты сверены по электронным копиям (epub); страницы бумажных изданий — при сверке с копиями. openQuote: ссылка «В РЕЕСТРЕ МЕДИИ» показывается только при наличии ref. qa v62: EXPECT.qBtns 8, tbtnMini 76, CR9 → 3.33, +Q16/Q17.</li>
 <li><strong>v3.32 (27.12.2026)</strong> — Ф2 (книги Titan), пилот: две цитаты Alien: Into Charybdis (Алекс Уайт; Titan Books, 2021, hardback ISBN 978-1-78909-553-1; гл. 12 «Black Drop») — капитан Кайли Данкан: карточка персонажа («Because I’m an officer…») и карточка LV-991 «Хасанова» (брифинг о Gardenia). Тексты сверены по электронной копии (PDF-стр. 138/141); страница бумажного издания — при сверке с копией. Подпись внешней ссылки панели теперь настраивается по цитате (для книг — страница издания Titan Books; вхождение сверено: 23.02.2021, $24.95). qa v61: EXPECT.qBtns 6, tbtnMini 74, +2 Q-теста (Q14/Q15).</li>
 <li><strong>v3.31 (27.12.2026)</strong> — Ф1 (v1.20): цитатные блоки со свидетельствами источников — пилот на четырёх карточках УР.1 («Прометей» — реплика Дэвида-8 и выступление Уэйланда, «Завет» — реплика Дэвида-8, «Чужие» — реплика Рипли). Тексты реплик сверены по Wikiquote (EN) и сборкам киноцитат; русские варианты — перевод редакции. Панель «СВИДЕТЕЛЬСТВО» по паттерну панели закладок: мини-кнопка «ИСТОЧНИК» в цитатном блоке, словарь метаданных QUOTES, переход в МЕДИИ и внешняя ссылка Wikiquote, закрытие по Esc, взаимное исключение с панелью закладок и контроля, скрытие в печати. МЕТОД дополнен разделом цитирования (ст. 1274 ГК РФ: короткая цитата, автор и источник рядом; полные тексты и сканы страниц не переносятся).</li><li><strong>v3.30 (27.12.2026)</strong> — SC-1: строка статуса поиска (#searchCount) больше не наследует white-space:nowrap от .filterbar — сообщение о нуле результатов переносится на узких экранах вместо обрезки по правому краю. Найдено на приёмке v1.18 с телефона (скрин 27.12 ~04:05); дефект существовал до SYN-1 — overflow-прогоны не гоняли активный поиск с нулём совпадений. Правка scoped: только #searchCount, шапка поиска не менялась. qa v59: +3 теста SC; смоук 266/266; chromium 420/393/700 — перенос подтверждён, переливов нет, ошибок 0.</li>
@@ -1702,6 +1717,18 @@ body.nav-open #mainnav{transform:translateX(0)}
 <div class="film" data-canon="0"><button class="del-btn" title="Удалить запись" aria-label="Удалить запись">✕</button><h4>Чужой: Земля (Alien: Earth, 2025)</h4><div class="meta">Ноа Хоули · 2120 год · крушение «Мажино» · FX</div><p>Сериал разворачивается в официально альтернативной временной линии — вне основного канона Гаски: корпорация Prodigy пересаживает человеческий разум в синтетические тела. К фильтру уровней не привязан.</p><details><summary>Материалы и первоисточники</summary><ul><li>Сезон 1 (2025) — FX</li><li>Интервью Ноа Хоули об «альтернативной временной линии»</li><li>Сезон 2 продлён 12 ноября 2025-го; съёмки в Лондоне идут с июня 2026-го; премьера — не раньше осени 2027 года</li></ul></details></div>
 </section>
 
+<section id="tab-news" class="pane hidden">
+<h2>Новости редакции</h2>
+<p class="edit-lead">Лента редакции архива: внутриселенная хроника и события франшизы. Записи готовит редакция; правки канонического слоя ведёт только автор.</p>
+<div id="newsList" class="edit-list" aria-live="polite"><p class="edit-empty">ЗАГРУЗКА ЛЕНТЫ…</p></div>
+</section>
+
+<section id="tab-gallery" class="pane hidden">
+<h2>Галерея редакции</h2>
+<p class="edit-lead">Визуальные материалы редакции: официальные кадры (со ссылкой на первоисточник) и фанатские работы (с атрибуцией автора и лицензии).</p>
+<div id="galleryList" class="edit-list" aria-live="polite"><p class="edit-empty">ЗАГРУЗКА ГАЛЕРЕИ…</p></div>
+</section>
+
 <section id="tab-method" class="pane hidden">
 <h2>Методология: перевод и поиск истинного смысла терминов</h2>
 <div class="blk"><h4>0. Цитирование и свидетельства (v1.20)</h4><p>Реплики и фрагменты приводятся коротко, с указанием автора и источника рядом с цитатой (ст. 1274 ГК РФ: цитирование в научных, полемических, критических и информационных целях). Полные тексты не воспроизводятся; сканы страниц и изображения-кропы не переносятся. Мини-кнопка «ИСТОЧНИК» в цитатном блоке открывает панель «СВИДЕТЕЛЬСТВО»: автор, произведение, носитель из реестра МЕДИИ, ссылка на внешнюю верификацию (Wikiquote). Точный английский текст сверяется по внешним компиляциям; русский вариант — перевод редакции.</p></div> <div class="blk"><h4>1. Лестница источников (сверху вниз)</h4>
@@ -1962,7 +1989,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <script id="app">
 (function(){
 var main = document.getElementById('main');
-var APP_VER = '3.34';
+var APP_VER = '3.35';
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 var saveKey = 'wyArchive';
 var hashNav = false;
@@ -2928,7 +2955,7 @@ function normHtml(el){
 function idDiff(htmlA, htmlB){
   var dp = new DOMParser();
   var ha = {}, hb = {};
-  qa('[id]', dp.parseFromString(htmlA, 'text/html')).forEach(function(el){ if(el.id === 'crumbs') return; ha[el.id] = djb2(normHtml(el)); }); qa('[id]', dp.parseFromString(htmlB, 'text/html')).forEach(function(el){ if(el.id === 'crumbs') return; hb[el.id] = djb2(normHtml(el)); });
+  qa('[id]', dp.parseFromString(htmlA, 'text/html')).forEach(function(el){ if(el.id==='crumbs'||el.id==='newsList'||el.id==='galleryList'||el.id==='tab-news'||el.id==='tab-gallery') return; ha[el.id] = djb2(normHtml(el)); }); qa('[id]', dp.parseFromString(htmlB, 'text/html')).forEach(function(el){ if(el.id==='crumbs'||el.id==='newsList'||el.id==='galleryList'||el.id==='tab-news'||el.id==='tab-gallery') return; hb[el.id] = djb2(normHtml(el)); });
   var r = {added: [], removed: [], changed: []};
   Object.keys(ha).forEach(function(k){ if(!(k in hb)) r.added.push(k); else if(ha[k] !== hb[k]) r.changed.push(k); });
   Object.keys(hb).forEach(function(k){ if(!(k in ha)) r.removed.push(k); });
@@ -3781,6 +3808,89 @@ if(topBtn){
 }
 })();
 
+</script>
+<script id="edit-render">
+(function(){
+'use strict';
+var loaded = {};
+function E(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text !== undefined && text !== null && text !== '') e.textContent = String(text); return e; }
+function metaRow(item){
+  var meta = E('div','edit-meta');
+  meta.appendChild(E('span','edit-tag', item.date || ''));
+  var bits = [];
+  if(item.type) bits.push(String(item.type));
+  if(item.origin) bits.push(String(item.origin));
+  if(item.citetag && item.citetag !== '—') bits.push(String(item.citetag));
+  for(var i=0;i<bits.length;i++) meta.appendChild(E('span','edit-tag', bits[i]));
+  if(item.verified) meta.appendChild(E('span','edit-tag edit-tag-warn','под сверкой'));
+  return meta;
+}
+function appendImage(a, rel, alt){
+  var s = String(rel || '');
+  if(!/^img\/uploads\//.test(s)) return null;
+  var img = document.createElement('img');
+  img.loading = 'lazy';
+  img.alt = alt || '';
+  img.src = s;
+  a.appendChild(img);
+  return img;
+}
+function appendSource(a, item){
+  var u = String(item.source_url || '');
+  if(!/^https?:\/\//.test(u)) return;
+  var p = E('p','edit-attr','Источник: ');
+  var link = document.createElement('a');
+  link.href = u; link.target = '_blank'; link.rel = 'noopener nofollow';
+  link.textContent = item.source_label || u;
+  p.appendChild(link);
+  a.appendChild(p);
+}
+function articleNews(item){
+  var a = E('article','edit-item');
+  a.appendChild(metaRow(item));
+  a.appendChild(E('h3', null, item.title || '(без заголовка)'));
+  a.appendChild(E('p', null, item.text || ''));
+  if(item.image){
+    appendImage(a, item.image, item.image_caption || item.title || '');
+    if(item.image_caption) a.appendChild(E('p','edit-attr', item.image_caption));
+    if(item.image_attribution) a.appendChild(E('p','edit-attr','Атрибуция: ' + item.image_attribution));
+  }
+  appendSource(a, item);
+  return a;
+}
+function articleGallery(item){
+  var a = E('article','edit-item');
+  a.appendChild(metaRow(item));
+  a.appendChild(E('h3', null, item.title || '(без названия)'));
+  appendImage(a, item.file, item.caption || item.title || '');
+  if(item.caption) a.appendChild(E('p', null, item.caption));
+  a.appendChild(E('p','edit-attr','Атрибуция: ' + (item.author || '—') + ' · ' + (item.license || '—')));
+  appendSource(a, item);
+  return a;
+}
+function render(kind, data){
+  if(typeof document === 'undefined' || !document || !document.getElementById) return;
+  var box = document.getElementById(kind === 'news' ? 'newsList' : 'galleryList');
+  if(!box) return;
+  box.textContent = '';
+  var items = (data && data.items) || [];
+  if(!items.length){ box.appendChild(E('p','edit-empty', kind === 'news' ? 'Записей пока нет.' : 'Карточек пока нет.')); return; }
+  for(var i=0;i<items.length;i++) box.appendChild(kind === 'news' ? articleNews(items[i]) : articleGallery(items[i]));
+}
+function fail(kind){
+  if(typeof document === 'undefined' || !document || !document.getElementById) return;
+  var box = document.getElementById(kind === 'news' ? 'newsList' : 'galleryList');
+  if(!box) return;
+  box.textContent = '';
+  box.appendChild(E('p','edit-empty','РЕДАКЦИОННЫЕ ДАННЫЕ НЕДОСТУПНЫ: эта копия справочника работает без папки data/ (оффлайн-сборка). Лента и галерея доступны на опубликованной витрине.'));
+}
+function load(kind){
+  fetch('data/' + kind + '.json', {credentials:'same-origin'}).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(d){ loaded[kind] = d; render(kind, d); }).catch(function(){ fail(kind); });
+}
+load('news'); load('gallery');
+window.EDITORIAL_STATE = loaded;
+window.EDITORIAL_RELOAD = load;
+})();
 </script>
 </body>
 </html>
