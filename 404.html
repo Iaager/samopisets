@@ -1,56 +1,50 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — фрагмент не найден — Самописец</title>
 <meta name="robots" content="noindex">
-<title>Самописец — 404 // Объект не найден</title>
-<meta property="og:title" content="Самописец — 404 // Объект не найден">
-<meta property="og:description" content="Запрошенный объект отсутствует в архиве WEYLAND-YUTANI. Вернитесь к справочнику.">
+<meta property="og:title" content="Самописец — фанатский справочник">
+<meta property="og:description" content="Фанатский справочник по канону Э. Э. К. Гаске">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iaager.github.io/samopisets/">
+<meta property="og:site_name" content="Самописец">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230a0e12'/%3E%3Cpath d='M4.1 6.2 L10.5 22.9 L13.3 22.9 L16 15.2 L18.7 22.9 L21.5 22.9 L27.9 6.2 L24.6 6.2 L21.5 14.7 L18.5 6.2 L15.2 6.2 L13.5 12.7 L10.9 6.2 Z' fill='%2358c2c9' transform='translate(0.4 1.2) scale(0.98)'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0a0e12;--panel:#10161d;--panel2:#151d26;--line:#223140;--ink:#cfd8e3;--dim:#8194a6;--acc:#58c2c9;--acc2:#7ec8e3;--r:6px;--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace}
+:root{--bg:#0a0e12;--panel:#10161d;--panel2:#151d26;--line:#223140;--ink:#cfd8e3;--dim:#8194a6;--acc:#58c2c9;--acc-soft:rgba(88,194,201,.03);--acc-glow:rgba(88,194,201,.35);--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;font-size:14px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
-header{background:#0d1319;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:12px}
-.wy{color:var(--acc2)}
-.brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 18px}
-.box{max-width:520px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:34px 28px;text-align:center}
-.code{font-family:var(--mono);font-size:64px;letter-spacing:6px;color:var(--acc);margin:0 0 6px;text-shadow:0 0 24px rgba(88,194,201,.35)}
-h1{font-family:var(--mono);font-size:15px;letter-spacing:2px;color:var(--ink);margin:0 0 12px;text-transform:uppercase}
-.dim{color:var(--dim);font-size:13px;margin:0 0 22px}
-.dim code{font-family:var(--mono);color:var(--acc2);word-break:break-all}
-.btn{display:inline-block;margin:0 6px 8px;padding:10px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:1px;transition:color .2s,border-color .2s}
-.btn:hover{color:var(--acc);border-color:var(--acc)}
-.btn.prim{color:var(--acc);border-color:var(--acc)}
-.btn.prim:hover{color:var(--acc2);border-color:var(--acc2)}
-footer{border-top:1px solid var(--line);padding:12px 18px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--dim)}
-@media (max-width:420px){.code{font-size:46px;letter-spacing:3px}.btn{display:block;width:100%;margin:0 0 8px}}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background-color:var(--bg);background-image:repeating-linear-gradient(0deg,var(--acc-soft) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,var(--acc-soft) 0 1px,transparent 1px 44px);color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;line-height:1.55;padding:24px}
+.card{max-width:560px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:28px 26px;box-shadow:0 0 32px var(--acc-glow)}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wy{color:var(--acc);flex:0 0 auto}
+h1{font-family:var(--mono);font-size:19px;letter-spacing:.06em;margin:0;color:var(--ink)}
+.sub1{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--dim);margin-top:10px;text-transform:uppercase}
+.code{font-family:var(--mono);font-size:34px;color:var(--acc);margin:22px 0 6px;letter-spacing:.1em}
+p{margin:8px 0}
+.dim{color:var(--dim)}
+.small{font-size:13px}
+a.goback{display:inline-block;margin-top:18px;padding:10px 18px;border:1px solid var(--acc);border-radius:3px;color:var(--acc);text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.08em;background:rgba(88,194,201,.05)}
+a.goback:hover,a.goback:focus-visible{background:rgba(88,194,201,.14)}
+.hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+footer{margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.05em}
 </style>
 </head>
 <body>
-<header>
-<svg class="wy" viewBox="0 0 722 208" width="69" height="20" aria-hidden="true" role="img" aria-label="Эмблема Weyland-Yutani"><path d="M 2.05,2.37 L 160.05,208.07 L 259.23,208.07 L 362.13,66.67 L 462.63,208.07 L 554.47,208.07 L 722.07,2.37 L 619.17,2.37 L 516.27,143.77 L 413.37,2.37 L 310.47,2.37 L 207.57,143.77 L 104.67,2.37 L 1.77,2.37 L 2.05,2.37" fill="currentColor"/><path d="M 293.45,208.37 L 430.55,208.37 L 361.34,104.57 L 293.4,208.37 L 293.45,208.37" fill="currentColor" fill-opacity=".38"/><path d="M 447.75,2.37 L 584.85,2.37 L 516.28,105.27 L 447.71,2.37 L 447.75,2.37" fill="currentColor" fill-opacity=".38"/><path d="M 139.15,2.37 L 276.25,2.37 L 207.68,105.27 L 139.11,2.37 L 139.15,2.37" fill="currentColor" fill-opacity=".38"/></svg>
-<div class="brand-sub">WEYLAND-YUTANI // САМОПИСЕЦ // ВНУТРЕННИЙ ДОСТУП: УРОВЕНЬ 4</div>
-</header>
-<main>
-<div class="box">
-<p class="code">404</p>
-<h1>Объект не найден</h1>
-<p class="dim">Запрошенная запись отсутствует в архиве. Возможно, путь изменён или объект ещё не заархивирован.<br>Запрошенный путь: <code id="reqpath">—</code></p>
-<a class="btn prim" href="/samopisets/">← В АРХИВ</a>
-<a class="btn" id="issueLink" href="https://github.com/Iaager/samopisets/issues/new?title=%D0%A1%D0%B0%D0%BC%D0%BE%D0%BF%D0%B8%D1%81%D0%B5%D1%86%3A%20404">СООБЩИТЬ ОБ ОШИБКЕ</a>
-</div>
+<main class="card">
+  <div class="hrow">
+    <svg class="wy" viewBox="0 0 722 208" width="69" height="20" aria-hidden="true" role="img" aria-label="Эмблема Weyland-Yutani"><path d="M 2.05,2.37 L 160.05,208.07 L 259.23,208.07 L 362.13,66.67 L 462.63,208.07 L 554.47,208.07 L 722.07,2.37 L 619.17,2.37 L 516.27,143.77 L 413.37,2.37 L 310.47,2.37 L 207.57,143.77 L 104.67,2.37 L 1.77,2.37 L 2.05,2.37" fill="currentColor"/><path d="M 293.45,208.37 L 430.55,208.37 L 361.34,104.57 L 293.4,208.37 L 293.45,208.37" fill="currentColor" fill-opacity=".38"/><path d="M 447.75,2.37 L 584.85,2.37 L 516.28,105.27 L 447.71,2.37 L 447.75,2.37" fill="currentColor" fill-opacity=".38"/><path d="M 139.15,2.37 L 276.25,2.37 L 207.68,105.27 L 139.11,2.37 L 139.15,2.37" fill="currentColor" fill-opacity=".38"/></svg>
+    <h1>WEYLAND-YUTANI // САМОПИСЕЦ</h1>
+  </div>
+  <div class="sub1">ПРОЕКТ АРХИВАЦИИ WEYLAND-YUTANI // ВНУТРЕННИЙ ДОСТУП: УРОВЕНЬ 4</div>
+  <div class="code">404</div>
+  <h2 style="font-family:var(--mono);font-size:15px;letter-spacing:.06em;margin:0 0 10px">ЗАПРОШЕННЫЙ ФРАГМЕНТ НЕ НАЙДЕН</h2>
+  <p class="small dim">Такой страницы не существует или она перемещена. Полный справочник хранится в одном файле и открывается с главной страницы архива.</p>
+  <p class="small">Ссылка могла устареть: справочник регулярно обновляется, и некоторые адреса могли измениться после прошлых версий.</p>
+  <a class="goback" href="/samopisets/">◀ ВЕРНУТЬСЯ НА ГЛАВНУЮ</a>
+  <hr class="hr">
+  <footer>ФАН, КРИПТОФОРМА-9 // СТАТУС: АВТОНОМНЫЙ ФАЙЛ // СЕССИЯ СБОРА ДАННЫХ НЕ НАЙДЕНА</footer>
 </main>
-<footer>САМОПИСЕЦ — ФАНАТСКИЙ СПРАВОЧНИК · НЕ АФФИЛИИРОВАН С WEYLAND-YUTANI CORP · СБОРКА v1.13</footer>
-<script>
-try{
-  var p = location.pathname + location.search;
-  document.getElementById('reqpath').textContent = p || '/';
-  var l = document.getElementById('issueLink');
-  l.href = 'https://github.com/Iaager/samopisets/issues/new?title=' + encodeURIComponent('Самописец: 404 — ' + p) + '&body=' + encodeURIComponent('Страница 404 открыта по адресу: ' + location.href);
-}catch(e){}
-</script>
 </body>
 </html>
