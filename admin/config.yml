@@ -1,21 +1,34 @@
 # ============================================================
 # Конфиг редакции «Самописца» (Decap CMS)
-#
-# ВНИМАНИЕ: блок backend ЗАПОЛНЯЕТСЯ DecapBridge при регистрации
-# сайта (decapbridge.com → Create a Site → выбрать репо → скопировать
-# выданные строки backend: и auth: сюда вместо помеченного блока).
-# Ручные строки ниже — рабочая заготовка: без auth-строк вход в CMS
-# не заработает. Это не секрет, это точка подключения.
+# Блок backend и auth — из DecapBridge, сайт "Samopisets"
+# (site id 81d529b9-661f-4719-b85c-bb98f13e168a; не секрет).
 # ============================================================
 
 backend:
-  name: github
+  name: git-gateway
   repo: Iaager/samopisets
   branch: main
-  # ↓ эти строки добавит DecapBridge при регистрации сайта
-  # base_url: https://auth.decapbridge.com/sites/<site-id>
-  # auth_endpoint: auth
-  # auth_token_endpoint: auth/token
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/81d529b9-661f-4719-b85c-bb98f13e168a/pkce
+  auth_token_endpoint: /sites/81d529b9-661f-4719-b85c-bb98f13e168a/token
+  gateway_url: https://gateway.decapbridge.com
+
+# Кто что делал — в сообщениях коммитов (журнал правок)
+commit_messages:
+  create: Create {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge
+  update: Update {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge
+  delete: Delete {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge
+  uploadMedia: Upload "{{path}}" - {{author-name}} <{{author-login}}> via DecapBridge
+  deleteMedia: Delete "{{path}}" - {{author-name}} <{{author-login}}> via DecapBridge
+  openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
+
+# PKCE-поля профиля редактора
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
 
 publish_mode: editorial_workflow   # черновики идут в отдельную ветку, публикация = merge PR автором
 media_folder: "img/uploads"        # медиатека редакции
