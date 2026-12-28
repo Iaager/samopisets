@@ -43,7 +43,9 @@ jobs:
         run: |
           git config user.name "samopisets-editorial-bot"
           git config user.email "action@users.noreply.github.com"
-          git add news.html gallery.html ATTRIBUTIONS.md
+          # При нуле записей рендер не создаёт news.html/gallery.html —
+          # отсутствие файлов не должно ронять шаг (git add без путей падает).
+          git add -A -- news.html gallery.html ATTRIBUTIONS.md || echo "сгенерированных файлов нет — нечего добавлять"
           if git diff --cached --quiet; then
             echo "Изменений нет — коммит не нужен."
           else
