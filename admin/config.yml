@@ -1,1 +1,78 @@
+# ============================================================
+# Конфиг редакции «Самописца» (Decap CMS)
+#
+# ВНИМАНИЕ: блок backend ЗАПОЛНЯЕТСЯ DecapBridge при регистрации
+# сайта (decapbridge.com → Create a Site → выбрать репо → скопировать
+# выданные строки backend: и auth: сюда вместо помеченного блока).
+# Ручные строки ниже — рабочая заготовка: без auth-строк вход в CMS
+# не заработает. Это не секрет, это точка подключения.
+# ============================================================
 
+backend:
+  name: github
+  repo: Iaager/samopisets
+  branch: main
+  # ↓ эти строки добавит DecapBridge при регистрации сайта
+  # base_url: https://auth.decapbridge.com/sites/<site-id>
+  # auth_endpoint: auth
+  # auth_token_endpoint: auth/token
+
+publish_mode: editorial_workflow   # черновики идут в отдельную ветку, публикация = merge PR автором
+media_folder: "img/uploads"        # медиатека редакции
+public_folder: "/samopisets/img/uploads"  # путь в ссылках на страницах (база GitHub Pages)
+
+site_url: https://iaager.github.io/samopisets/
+display_url: https://iaager.github.io/samopisets/
+
+collections:
+  - name: news
+    label: НОВОСТИ
+    label_singular: новость
+    description: >-
+      Новости франшизы. Публикуются только после одобрения автора.
+      Правила: источник обязателен для «реальной» новости;
+      непроверенные факты — только с флажком «под сверкой».
+    folder: "content/news"
+    create: true
+    format: json
+    extension: json
+    identifier_field: title
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview: false
+    fields:
+      - { label: "Заголовок", name: title, widget: string }
+      - { label: "Дата (ГГГГ-ММ-ДД)", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", picker_utc: true }
+      - { label: "Тип новости", name: type, widget: select, options: ["внутриселенная", "реальная"], default: "реальная" }
+      - { label: "Уровень канона (для внутриселенных)", name: citetag, widget: select, required: false, options: ["УР.1", "УР.2", "УР.3", "БАРНЫЙ", "—"], default: "—" }
+      - { label: "Текст новости", name: text, widget: text }
+      - { label: "Источник — ссылка", name: source_url, widget: string, required: false }
+      - { label: "Источник — название", name: source_label, widget: string, required: false }
+      - { label: "Под сверкой", name: verified, widget: boolean, default: false, hint: "Факт не подтверждён открытыми источниками — выйти на сайт сможет только с этой пометкой" }
+      - { label: "Картинка (необязательно)", name: image, widget: image, required: false }
+      - { label: "Подпись к картинке", name: image_caption, widget: string, required: false }
+      - { label: "Атрибуция картинки (кто/откуда/лицензия)", name: image_attribution, widget: string, required: false }
+      - { label: "Редактор (логин входа)", name: author_login, widget: string, required: false }
+
+  - name: gallery
+    label: ГАЛЕРЕЯ
+    label_singular: карточка
+    description: >-
+      Галерея изображений: официальные (со ссылкой на источник) и фанатские
+      (только с разрешения автора). Карточка без атрибуции не пройдёт проверку.
+    folder: "content/gallery"
+    create: true
+    format: json
+    extension: json
+    identifier_field: title
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview: false
+    fields:
+      - { label: "Название", name: title, widget: string }
+      - { label: "Дата добавления", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", picker_utc: true }
+      - { label: "Изображение", name: file, widget: image }
+      - { label: "Подпись", name: caption, widget: text }
+      - { label: "Происхождение", name: origin, widget: select, options: ["официальная", "фанатская"] }
+      - { label: "Кто нарисовал / источник", name: author, widget: string }
+      - { label: "Лицензия или согласие автора", name: license, widget: string }
+      - { label: "Ссылка на источник (для официальных)", name: source_url, widget: string, required: false }
+      - { label: "Редактор (логин входа)", name: author_login, widget: string, required: false }
