@@ -32,6 +32,9 @@ IMG_DIR = REPO / "img" / "uploads"
 OUT_NEWS = REPO / "news.html"
 OUT_GALLERY = REPO / "gallery.html"
 OUT_ATTR = REPO / "ATTRIBUTIONS.md"
+OUT_DATA_DIR = REPO / "data"
+OUT_NEWS_JSON = OUT_DATA_DIR / "news.json"
+OUT_GALLERY_JSON = OUT_DATA_DIR / "gallery.json"
 
 MAX_BYTES = 1_048_576          # 1 МиБ
 MAX_SIDE = 4096
@@ -270,6 +273,53 @@ def render_gallery(items):
         body = "\n".join(parts)
     return page("ГАЛЕРЕЯ", "ВИЗУАЛЬНЫЕ МАТЕРИАЛЫ // РЕДАКЦИЯ АРХИВА", "/samopisets/", "НА ГЛАВНУЮ", body)
 
+def news_payload(news_items):
+    """Агрегат для клиентского рендера вкладки НОВОСТИ в сборке.
+    Поля — сырые (не экранированные): рендер идёт через textContent.
+    Путь картинки — относительный от корня витрины (index.html)."""
+    items = []
+    for name, d in sorted(news_items, key=lambda x: x[1].get("date", ""), reverse=True):
+        it = {
+            "slug": name[:-5],
+            "date": str(d.get("date", "")),
+            "type": str(d.get("type", "")),
+            "citetag": str(d.get("citetag", "—")),
+            "verified": bool(d.get("verified", False)),
+            "title": str(d.get("title", "")),
+            "text": str(d.get("text", "")),
+        }
+        if d.get("image"):
+            it["image"] = "img/uploads/" + str(d["image"]).lstrip("/").split("/")[-1]
+            if d.get("image_caption"):
+                it["image_caption"] = str(d["image_caption"])
+            if d.get("image_attribution"):
+                it["image_attribution"] = str(d["image_attribution"])
+        if d.get("source_url") or d.get("source_label"):
+            it["source_url"] = str(d.get("source_url", ""))
+            it["source_label"] = str(d.get("source_label") or d.get("source_url", ""))
+        items.append(it)
+    return {"kind": "news", "items": items}
+
+def gallery_payload(gallery_items):
+    """Агрегат для клиентского рендера вкладки ГАЛЕРЕЯ в сборке."""
+    items = []
+    for name, d in sorted(gallery_items, key=lambda x: x[1].get("date", ""), reverse=True):
+        it = {
+            "slug": name[:-5],
+            "date": str(d.get("date", "")),
+            "origin": str(d.get("origin", "")),
+            "title": str(d.get("title", "")),
+            "file": "img/uploads/" + str(d.get("file", "")).lstrip("/").split("/")[-1],
+            "author": str(d.get("author", "")),
+            "license": str(d.get("license", "")),
+        }
+        if d.get("caption"):
+            it["caption"] = str(d["caption"])
+        if d.get("origin") == "официальная" and d.get("source_url"):
+            it["source_url"] = str(d["source_url"])
+        items.append(it)
+    return {"kind": "gallery", "items": items}
+
 def render_attributions(news_items, gallery_items):
     lines = ["# Атрибуции изображений (генерируется сборкой — не править вручную)", ""]
     for name, d in sorted(gallery_items, key=lambda x: x[1].get("date", "")):
@@ -314,6 +364,8 @@ def main():
     news_html = render_news(news_items)
     gallery_html = render_gallery(gallery_items)
     attr_md = render_attributions(news_items, gallery_items)
+    news_json = news_payload(news_items)
+    gallery_json = gallery_payload(gallery_items)
 
     fails = smoke_check(news_html, len(news_items), "news") + smoke_check(gallery_html, len(gallery_items), "gallery")
     if fails:
@@ -324,15 +376,19 @@ def main():
 
     print(f"OK: news {len(news_items)} записей, gallery {len(gallery_items)} карточек; смоук чист.")
     print(f"news.html {len(news_html.encode('utf-8'))} Б; gallery.html {len(gallery_html.encode('utf-8'))} Б; ATTRIBUTIONS.md {len(attr_md.encode('utf-8'))} Б.")
+    print(f"data/news.json {len(json.dumps(news_json, ensure_ascii=False).encode('utf-8'))} Б; data/gallery.json {len(json.dumps(gallery_json, ensure_ascii=False).encode('utf-8'))} Б.")
 
     if args.validate_only:
         print("Режим --validate-only: файлы не перезаписаны.")
         return
 
+    OUT_DATA_DIR.mkdir(exist_ok=True)
     OUT_NEWS.write_text(news_html, encoding="utf-8")
     OUT_GALLERY.write_text(gallery_html, encoding="utf-8")
     OUT_ATTR.write_text(attr_md, encoding="utf-8")
-    print("Записаны news.html, gallery.html, ATTRIBUTIONS.md.")
+    OUT_NEWS_JSON.write_text(json.dumps(news_json, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT_GALLERY_JSON.write_text(json.dumps(gallery_json, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("Записаны news.html, gallery.html, ATTRIBUTIONS.md, data/news.json, data/gallery.json.")
 
 if __name__ == "__main__":
     main()
