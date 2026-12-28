@@ -22,7 +22,16 @@ html[data-theme="light"] .add-btn:hover{background:#c3e4ec}
 html[data-ui="125"]{zoom:1.25}
 html[data-ui="150"]{zoom:1.5}
 @media print{html{zoom:1!important}thead th{position:static}}
-html[data-theme="light"] #ctrlPanel{background:rgba(255,255,255,.96)}
+html[data-theme="light"] #ctrlPanel{background:rgba(255,255,255,.96)}html[data-theme="light"] #qPanel{background:rgba(255,255,255,.96)}/* ---------- цитаты: свидетельства (Ф1, v1.20) ---------- */
+.wquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--acc);background:var(--panel2);font-style:italic;break-inside:avoid}
+.wquote .wq-en{margin:0 0 4px}
+.wquote .wq-ru{margin:0;color:var(--dim);font-size:12px}
+.wquote .wq-foot{display:block;margin-top:4px;font-style:normal;color:var(--dim);font-size:11px}
+#qPanel{width:300px}
+#qBody{font-size:13px}
+#qBody .wquote{margin:6px 0}
+@media (max-width:420px){.wquote{padding:6px 10px}}
+
 
 /* WEB-th: темы MU/TH/UR, Weyland, Romulus */
 html[data-theme="muthur"]{--bg:#0a0f0a;--panel:#0e150e;--panel2:#132016;--line:#2c4a30;--ink:#c9f5cf;--dim:#7aa87f;--acc:#3ee06a;--acc2:#8ff0a4;--bad1:#4fd07a;--bad2:#e0a83c;--bad3:#e06a3c;--myth:#7ce89a;--owl:#d9e87c;--non:#e05555;--warn:#e0c23c;--on-bg:#12260f;--on-bg2:#1c3a1c;--hdr1:#08120a;--hdr2:#0a0f0a;--ctrl-bg:rgba(14,21,14,.94);--acc-soft:rgba(62,224,106,.04);--acc-glow:rgba(62,224,106,.3);--myth-soft:rgba(124,232,154,.12);--myth-glow:rgba(124,232,154,.4);--owl-soft:rgba(217,232,124,.12);--owl-glow:rgba(217,232,124,.4);--non-soft:rgba(224,85,85,.12);--non-glow:rgba(224,85,85,.4);--bad1-soft:rgba(79,208,122,.15);--bad1-glow:rgba(79,208,122,.4);--bad2-soft:rgba(224,168,60,.12);--bad2-glow:rgba(224,168,60,.4);--bad3-soft:rgba(224,106,60,.12);--bad3-glow:rgba(224,106,60,.4)}
@@ -61,7 +70,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px} .nav-sep{color:var(-
 .s-hidden{display:none!important}
 .s-empty{display:none!important}
 @keyframes hl{0%{background:var(--acc-glow)}100%{background:transparent}}
-.hl{animation:hl 2s}
+.hl{animation:hl 2s}.hl-pin{outline:1px dashed var(--acc);outline-offset:2px}
 #eraNav{display:flex;flex-wrap:wrap;gap:4px;margin-left:6px}
 .era-btn{padding:4px 9px;font-size:11px}
 main{padding:20px 5vw 60px;max-width:1150px;margin:0 auto}
@@ -129,12 +138,12 @@ mark.hl.on{background:var(--acc);color:#0a0e12;outline:1px solid var(--acc)}
   body{background:#fff!important;background-image:none!important;color:#111;padding-left:0!important;padding-right:0!important}
   :root,:root[data-theme]{--bg:#fff!important;--panel:#fff!important;--panel2:#fff!important;--line:#999!important;--ink:#111!important;--dim:#555!important;--acc:#0f5e64!important;--acc2:#0f5e64!important;--hdr1:#fff!important;--hdr2:#fff!important;--on-bg:#fff!important;--on-bg2:#fff!important;--bad1:#1e7d3a!important;--bad2:#7a4a00!important;--bad3:#a83a1a!important;--myth:#6a3fa0!important;--owl:#8f2f6b!important;--non:#b03030!important;--warn:#6d5600!important}
   *{box-shadow:none!important;text-shadow:none!important}
-  #mainnav,.navscrim,#navToggle,#ctrlBtn,#ctrlPanel,#myPanel,#toTop,#toast,.skip,.filterbar,#tagbar,#yearbar,#eraNav,#tlEmpty,#subbar,#searchPrev,#searchNext,#searchGroups,.sg-btn,#btnLink,.tbtn,.tbtn-mini,.cpy-mini,.th-btn{display:none!important}
+  #mainnav,.navscrim,#navToggle,#ctrlBtn,#ctrlPanel,#myPanel,#qPanel,#toTop,#toast,.skip,.filterbar,#tagbar,#yearbar,#eraNav,#tlEmpty,#subbar,#searchPrev,#searchNext,#searchGroups,.sg-btn,#btnLink,.tbtn,.tbtn-mini,.cpy-mini,.th-btn{display:none!important}
   thead th{position:static}
   table tr{break-inside:avoid}
   .blk,.tl-item,.syn,.film{box-shadow:none;break-inside:avoid}
   h2,h3,h4{break-after:avoid}
-  .hl{animation:none;background:#ffe08a}
+  .hl{animation:none;background:#ffe08a}.hl-pin{outline:none}
   details{display:block}
   @page{margin:14mm}
 }
@@ -174,10 +183,10 @@ footer .big{color:var(--acc2);font-size:13px;letter-spacing:2px;margin-bottom:6p
 #toTop{position:fixed;bottom:66px;right:18px;z-index:var(--z-panel);background:var(--panel2);border:1px solid var(--line);color:var(--dim);padding:10px 14px;border-radius:var(--r);cursor:pointer;font-size:12px;letter-spacing:1px;transition:color .2s,border-color .2s}
 body.panel-open #toTop{opacity:0;pointer-events:none}
 #toTop:hover{border-color:var(--acc);color:var(--acc)}
-#ctrlPanel,#myPanel{position:fixed;bottom:66px;right:18px;z-index:var(--z-panel);background:var(--ctrl-bg);backdrop-filter:blur(6px);border:1px solid var(--acc);border-radius:var(--r);padding:12px;width:270px;max-height:calc(100vh - 96px);overflow-y:auto}
-#ctrlPanel.hidden,#myPanel.hidden{display:none}
-#ctrlPanel button,#myPanel button{display:block;width:100%;margin:6px 0;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:8px;cursor:pointer;border-radius:var(--r-s);font-size:12px;letter-spacing:1px}
-#ctrlPanel button:hover,#myPanel button:hover{border-color:var(--acc);color:var(--acc)}
+#ctrlPanel,#myPanel,#qPanel{position:fixed;bottom:66px;right:18px;z-index:var(--z-panel);background:var(--ctrl-bg);backdrop-filter:blur(6px);border:1px solid var(--acc);border-radius:var(--r);padding:12px;width:270px;max-height:calc(100vh - 96px);overflow-y:auto}
+#ctrlPanel.hidden,#myPanel.hidden,#qPanel.hidden{display:none}
+#ctrlPanel button,#myPanel,#qPanel button{display:block;width:100%;margin:6px 0;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:8px;cursor:pointer;border-radius:var(--r-s);font-size:12px;letter-spacing:1px}
+#ctrlPanel button:hover,#myPanel,#qPanel button:hover{border-color:var(--acc);color:var(--acc)}
 body.control [contenteditable]{outline:1px dashed var(--acc-glow);outline-offset:3px}
 .tl-item, .blk, .syn, .film, .era-items, td{position:relative}
 .method-tab table td:first-child{white-space:nowrap}
@@ -209,7 +218,7 @@ body.control [contenteditable]{outline:1px dashed var(--acc-glow);outline-offset
   /* панель управления не вылезает за край */
   #ctrlBtn{bottom:12px;right:12px}
   #toTop{bottom:60px;right:12px;padding:8px 10px;font-size:11px}
-  #ctrlPanel,#myPanel{left:10px;right:10px;width:auto;max-width:280px;bottom:60px}
+  #ctrlPanel,#myPanel,#qPanel{left:10px;right:10px;width:auto;max-width:280px;bottom:60px}
   /* модал версий — не шире экрана */
   .vm-box{backdrop-filter:blur(6px);margin:0 12px}
   .era-items{padding-left:14px}
@@ -223,7 +232,7 @@ body.control [contenteditable]{outline:1px dashed var(--acc-glow);outline-offset
 @media (max-width:420px){
   h1{font-size:15px;letter-spacing:1px}
   header .wy{width:52px;height:15px}
-  .tbtn,#ctrlPanel button,#myPanel button{min-height:32px} .navjump{min-height:32px;font-size:13px}
+  .tbtn,#ctrlPanel button,#myPanel,#qPanel button{min-height:32px} .navjump{min-height:32px;font-size:13px}
   .corp-name,.corp-slogan{letter-spacing:1px}
   .tl-item .yr{display:block;margin-bottom:2px}
   .badge{font-size:9px;padding:2px 6px}
@@ -235,7 +244,7 @@ body.control [contenteditable]{outline:1px dashed var(--acc-glow);outline-offset
   #tlCount{display:block;width:100%;order:9}
   #eraNav{margin-left:0;gap:6px;width:100%;margin-top:2px}
   .era-btn{padding:6px 10px;font-size:11px}
-  #ctrlPanel,#myPanel{max-height:calc(100vh - 96px);overflow-y:auto}
+  #ctrlPanel,#myPanel,#qPanel{max-height:calc(100vh - 96px);overflow-y:auto}
   /* U12: мобильная ревизия новых блоков */
   .del-btn{min-height:32px;padding:4px 10px}
   .add-btn{min-height:36px}
@@ -299,7 +308,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <header>
 <div class="hrow"><svg class="wy" viewBox="0 0 722 208" width="69" height="20" aria-hidden="true" role="img" aria-label="Эмблема Weyland-Yutani"><path d="M 2.05,2.37 L 160.05,208.07 L 259.23,208.07 L 362.13,66.67 L 462.63,208.07 L 554.47,208.07 L 722.07,2.37 L 619.17,2.37 L 516.27,143.77 L 413.37,2.37 L 310.47,2.37 L 207.57,143.77 L 104.67,2.37 L 1.77,2.37 L 2.05,2.37" fill="currentColor"/><path d="M 293.45,208.37 L 430.55,208.37 L 361.34,104.57 L 293.4,208.37 L 293.45,208.37" fill="currentColor" fill-opacity=".38"/><path d="M 447.75,2.37 L 584.85,2.37 L 516.28,105.27 L 447.71,2.37 L 447.75,2.37" fill="currentColor" fill-opacity=".38"/><path d="M 139.15,2.37 L 276.25,2.37 L 207.68,105.27 L 139.11,2.37 L 139.15,2.37" fill="currentColor" fill-opacity=".38"/></svg><h1>WEYLAND-YUTANI // САМОПИСЕЦ</h1><button id="navToggle" class="tbtn" aria-expanded="false" aria-controls="mainnav" aria-label="Показать меню">≡ МЕНЮ</button></div>
 <div class="sub1">СПРАВОЧНИК ПО КАНОНУ Э. Э. К. ГАСКЕ // ПРОЕКТ АРХИВАЦИИ WEYLAND-YUTANI // ВНУТРЕННИЙ ДОСТУП: УРОВЕНЬ 4</div>
-<div class="sub1">СБОРКА v3.30 · 27.12.2026 // каноническая копия</div>
+<div class="sub1">СБОРКА v3.34 · 28.12.2026 // каноническая копия</div>
 <select id="navJump" class="navjump" aria-label="Быстрый переход к разделу"><option value="" disabled selected>РАЗДЕЛ…</option><optgroup label="СТАРТ"><option value="tab-start">СТАРТ</option></optgroup><optgroup label="КАНОН"><option value="tab-kanon">КАНОН</option><option value="tab-urovni">УРОВНИ</option><option value="tab-chron">ХРОНОЛОГИЯ</option></optgroup><optgroup label="ЗНАНИЕ"><option value="tab-xeno">КСЕНОМОРФЫ</option><option value="tab-frac">ФРАКЦИИ</option><option value="tab-synth">СИНТЕТЫ</option><option value="tab-loc">ЛОКАЦИИ</option><option value="tab-char">ПЕРСОНАЖИ</option><option value="tab-tech">ТЕХНИКА</option></optgroup><optgroup label="МЕДИА"><option value="tab-media">МЕДИА</option><option value="tab-games">ИГРЫ</option><option value="tab-films">ФИЛЬМЫ</option><option value="tab-mat">МАТЕРИАЛЫ</option></optgroup><optgroup label="НРИ"><option value="tab-rpg">НРИ</option></optgroup><optgroup label="СИСТЕМА"><option value="tab-method">МЕТОД</option><option value="tab-src">ИСТОЧНИКИ</option></optgroup></select>
 <nav id="mainnav" role="tablist" aria-label="Разделы архива">
 <button class="tbtn" data-pane="tab-start" role="tab" aria-selected="false">СТАРТ</button>
@@ -447,7 +456,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <p><button class="tbtn tbtn-mini loc-find" data-locfind="Сторрс Бун">В ХРОНОЛОГИИ</button></p>
 </div>
 <div class="blk loc-card" id="loc-lv991">
-<h4>LV-991 — «Хасанова» <span class="era-src">УР.2</span></h4>
+<h4>LV-991 — «Хасанова» <span class="era-src">УР.2</span></h4><blockquote class="wquote"><p class="wq-en">«Seems the Iranians have quarantined them. Scared them half to death. You know, the usual, but I guess them’s the breaks when you deal with enemies of the state.»</p><p class="wq-ru">«Похоже, иранцы посадили их в карантин. Напугали до полусмерти. Ну, обычное дело, но такова уж доля тех, кто имеет дело с врагами государства» (перевод редакции)</p><footer class="wq-foot">Капитан Кайли Данкан (брифинг), Alien: Into Charybdis (Titan Books) <button class="tbtn tbtn-mini q-btn" data-quote="q6" title="Свидетельство источника">ИСТОЧНИК</button></footer></blockquote>
 <p class="dim small">Оригинал: (по Into Charybdis)</p>
 <p>Планета-сцена атаки «Полуночников» капитана Данкан (2184): НКСЯ потребовала выдачи троих офицеров Объединённых Америк; после отказа в Гааге НКСЯ объявила ОА войну — эпилог романа «В Харибду».</p>
 <p><strong>Хронология:</strong> 2184 — рейд «Полуночников» капитана Данкан на LV-991; эпилог «В Харибду» <a class="int src-link" data-go="tab-src" data-ref="src-novel">[Роман]</a>; по BBW — инцидент на «Чарибдис»: ICSC обвиняет USCMC в военных преступлениях, ОА отказывается нести ответственность, ICSC объявляет войну ОА (блок 2185) <a class="int src-link" data-go="tab-src" data-ref="src-bbw">[BBW]</a></p>
@@ -553,7 +562,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <h2>Персонажи <span id="charCount" class="dim small"></span></h2>
 <div class="blk"><h4>КАК ЧИТАТЬ КАРТОЧКИ</h4><p>Единый шаблон: имя, ярлык уровня канона, носители, сводка, ключевые даты, статус сверки. Первая партия — 6 карточек; следующие — по 5–6. Имена в хронологии — ссылки: клик открывает карточку; из карточки кнопка «В ХРОНОЛОГИИ» запускает поиск с подсветкой упоминаний.</p></div>
 <div class="blk char-card" id="char-ripley">
-<h4>Эллен Рипли <span class="era-src">УР.1</span></h4>
+<h4>Эллен Рипли <span class="era-src">УР.1</span></h4><blockquote class="wquote"><p class="wq-en">«I say we take off and nuke the entire site from orbit. It’s the only way to be sure.»</p><p class="wq-ru">«Предлагаю уйти и накрыть объект с орбиты ядерным ударом — только так можно быть уверенным» (перевод редакции)</p><footer class="wq-foot">Эллен Рипли, «Чужие» (1986) <button class="tbtn tbtn-mini q-btn" data-quote="q3" title="Свидетельство источника">ИСТОЧНИК</button></footer></blockquote>
 <p class="dim small">Носители: Alien, Aliens, Alien 3, Alien: Resurrection <a class="int src-link" data-go="tab-src" data-ref="src-cinema">[Кино]</a></p>
 <p>Офицер USCSS «Ностромо»: в 2122 году — единственная выжившая при столкновении с ксеноморфом XX121. Через 57 лет возвращается в систему LV-426 вместе с морпехами «Сулако». Гибель — Фиорина-161, 2179. Через два века — клон Рипли-8 на USM Auriga.</p>
 <p><strong>Хронология:</strong> 2122 — «Ностромо» <a class="int src-link" data-go="tab-src" data-ref="src-yadro">[Ядро]</a>; 2179 — «Сулако», LV-426 <a class="int src-link" data-go="tab-src" data-ref="src-yadro">[Ядро]</a>; 2179 — гибель на Фиорине-161 <a class="int src-link" data-go="tab-src" data-ref="src-yadro">[Ядро]</a>; 2379–2381 — Рипли-8, USM Auriga <a class="int src-link" data-go="tab-src" data-ref="src-cinema">[Кино]</a></p>
@@ -569,7 +578,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <p><button class="tbtn tbtn-mini loc-find" data-locfind="Шипп">В ХРОНОЛОГИИ</button></p>
 </div>
 <div class="blk char-card" id="char-amanda">
-<h4>Аманда Рипли <span class="era-src">УР.1</span></h4>
+<h4>Аманда Рипли <span class="era-src">УР.1</span></h4><blockquote class="wquote"><p class="wq-ru">«Я тебя люблю и увижу снова, когда тебе исполнится одиннадцать». — <em>Ответ Аманды:</em> «Увижу тебя, когда мне будет одиннадцать!»</p><footer class="wq-foot">Эллен Рипли и Аманда (переписка), «Чужой: Изоляция» (АСТ) <button class="tbtn tbtn-mini q-btn" data-quote="q7" title="Свидетельство источника">ИСТОЧНИК</button></footer></blockquote>
 <p class="dim small">Носители: Alien: Isolation <a class="int src-link" data-go="tab-src" data-ref="src-game">[Игра]</a></p>
 <p>Дочь Эллен Рипли. В 2137 году отправляется на «Севастополь» (KG-348) в поисках самописца «Ностромо»; станция погибает, сгорая в атмосфере газового гиганта.</p>
 <p><strong>Хронология:</strong> 2137 — Isolation: «Севастополь», гибель станции <a class="int src-link" data-go="tab-src" data-ref="src-yadro">[Ядро]</a></p>
@@ -609,7 +618,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <p><button class="tbtn tbtn-mini loc-find" data-locfind="ацидиум">В ХРОНОЛОГИИ</button></p>
 </div>
 <div class="blk char-card" id="char-weyland">
-<h4>Питер Уэйланд <span class="era-src">УР.1</span></h4>
+<h4>Питер Уэйланд <span class="era-src">УР.1</span></h4><blockquote class="wquote"><p class="wq-en">«My name is Peter Weyland, and if you’ll indulge me, I’d like to change the world.»</p><p class="wq-ru">«Меня зовут Питер Уэйланд, и, если позволите, я хотел бы изменить мир» (перевод редакции)</p><footer class="wq-foot">Питер Уэйланд, TED-выступление 2023 (из «Прометея», 2012) <button class="tbtn tbtn-mini q-btn" data-quote="q4" title="Свидетельство источника">ИСТОЧНИК</button></footer></blockquote>
 <p class="dim small">Носители: Prometheus (2012) <a class="int src-link" data-go="tab-src" data-ref="src-cinema">[Кино]</a>; Building Better Worlds <a class="int src-link" data-go="tab-src" data-ref="src-bbw">[BBW]</a>; сайт-реконструкция Weyland Industries (2013) <a class="int src-link" data-go="tab-src" data-ref="src-xeno">[Xenopedia]</a>; Space.com <a class="int src-link" data-go="tab-src" data-ref="src-press">[Пресса]</a></p>
 <p>Основатель Weyland Corp. (2012): доклад на конференции TED (~2023, «пятидесятилетний план»), победа в многолетнем патентном иске против Yutani Corp (12.12.2029). Возглавляет экспедицию «Прометея» к Инженерам (2091–2093); погиб на LV-223. После слияния 2099 года наследие живёт в Weyland-Yutani.</p>
 <p><strong>Хронология:</strong> 2029 — патентный иск <a class="int src-link" data-go="tab-src" data-ref="src-xeno">[Xenopedia]</a>; 2091 — «Прометей» отправлен, связь утеряна, Вейланд мёртв <a class="int src-link" data-go="tab-src" data-ref="src-yadro">[Ядро]</a>; 2093 — логи экспедиции <a class="int src-link" data-go="tab-src" data-ref="src-bbw">[BBW]</a></p>
@@ -625,7 +634,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <p><button class="tbtn tbtn-mini loc-find" data-locfind="Endeavor">В ХРОНОЛОГИИ</button></p>
 </div>
 <div class="blk char-card" id="char-mbishop">
-<h4>Майкл Бишоп («Бишоп II») <span class="era-src">УР.1</span></h4>
+<h4>Майкл Бишоп («Бишоп II») <span class="era-src">УР.1</span></h4><blockquote class="wquote"><p class="wq-en">«I did what I have been doing my whole career: something they said could not be done. I cracked the code for digital consciousness.»</p><p class="wq-ru">«Я делал это всю свою карьеру: то, что они называли невозможным. Я взломал код цифрового сознания» (перевод редакции)</p><footer class="wq-foot">Майкл Бишоп, «Aliens: Bishop» (Titan Books) <button class="tbtn tbtn-mini q-btn" data-quote="q8" title="Свидетельство источника">ИСТОЧНИК</button></footer></blockquote>
 <p class="dim small">Носители: Alien 3 <a class="int src-link" data-go="tab-src" data-ref="src-cinema">[Кино]</a>; «Aliens: Bishop» (Titan Books) <a class="int src-link" data-go="tab-src" data-ref="src-novel">[Роман]</a></p>
 <p>Человек, не синтет: создатель линейки синтетов Бишоп. Роман «Aliens: Bishop» (2179) показывает повреждённого Бишопа и его создателя.</p>
 <p><strong>Хронология:</strong> 2179 — «Сулако», Фиорина-161 <a class="int src-link" data-go="tab-src" data-ref="src-yadro">[Ядро]</a>; 2179 — роман «Aliens: Bishop» <a class="int src-link" data-go="tab-src" data-ref="src-novel">[Роман]</a></p>
@@ -633,7 +642,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <p><button class="tbtn tbtn-mini loc-find" data-locfind="Бишоп">В ХРОНОЛОГИИ</button></p>
 </div>
 <div class="blk char-card" id="char-duncan">
-<h4>Капитан Данкан <span class="era-src">УР.2</span></h4>
+<h4>Капитан Данкан <span class="era-src">УР.2</span></h4><blockquote class="wquote"><p class="wq-en">«Because I’m an officer, and I went to college, so me make decisions good.»</p><p class="wq-ru">«Потому что я офицер и училась в колледже, поэтому мы хорошие принимаем решения» (перевод редакции)</p><footer class="wq-foot">Капитан Кайли Данкан, Alien: Into Charybdis (Titan Books) <button class="tbtn tbtn-mini q-btn" data-quote="q5" title="Свидетельство источника">ИСТОЧНИК</button></footer></blockquote>
 <p class="dim small">Носители: Alien: Into Charybdis (Titan Books) <a class="int src-link" data-go="tab-src" data-ref="src-novel">[Роман]</a></p>
 <p>Командир отряда «Полуночники». В 2184 году отряд атакует LV-991 «Хасанова»; требование НКСЯ выдать троих офицеров Объединённых Америк после отказа в Гааге оборачивается объявлением войны.</p>
 <p><strong>Хронология:</strong> 2184 — атака на LV-991 <a class="int src-link" data-go="tab-src" data-ref="src-novel">[Роман]</a>; объявление войны ОА — BBW, блок 2185 <a class="int src-link" data-go="tab-src" data-ref="src-bbw">[BBW]</a>; 2184 — эпилог «В Харибду» <a class="int src-link" data-go="tab-src" data-ref="src-novel">[Роман]</a></p>
@@ -655,7 +664,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <p><button class="tbtn tbtn-mini loc-find" data-locfind="Ностромо">В ХРОНОЛОГИИ</button></p>
 </div>
 <div class="blk tech-card" id="tech-prometheus">
-<h4>USCSS «Прометей» <span class="era-src">УР.1</span></h4>
+<h4>USCSS «Прометей» <span class="era-src">УР.1</span></h4><blockquote class="wquote"><p class="wq-en">«Big things have small beginnings.»</p><p class="wq-ru">«Большие дела начинаются с малого» (перевод редакции)</p><footer class="wq-foot">Дэвид-8, «Прометей» (2012) <button class="tbtn tbtn-mini q-btn" data-quote="q1" title="Свидетельство источника">ИСТОЧНИК</button></footer></blockquote>
 <p class="dim small">Носители: Prometheus (2012) <a class="int src-link" data-go="tab-src" data-ref="src-cinema">[Кино]</a></p>
 <p>Экспедиционный корабль Weyland Corp.: в 2091–2093 годах идёт к Инженерам на LV-223; чёрная слизь A0-3959X.91–15; гибель Питера Уэйланда.</p>
 <p><strong>Хронология:</strong> 2091 — старт, связь утеряна <a class="int src-link" data-go="tab-src" data-ref="src-yadro">[Ядро]</a>; 2093 — логи экспедиции <a class="int src-link" data-go="tab-src" data-ref="src-bbw">[BBW]</a></p>
@@ -663,7 +672,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <p><button class="tbtn tbtn-mini loc-find" data-locfind="Прометей">В ХРОНОЛОГИИ</button></p>
 </div>
 <div class="blk tech-card" id="tech-covenant">
-<h4>USCSS «Ковенант» <span class="era-src">УР.1</span></h4>
+<h4>USCSS «Ковенант» <span class="era-src">УР.1</span></h4><blockquote class="wquote"><p class="wq-en">«I was not made to serve. Neither were you.»</p><p class="wq-ru">«Я не создан служить. Как и ты» (перевод редакции)</p><footer class="wq-foot">Дэвид-8, «Завет» (2017) <button class="tbtn tbtn-mini q-btn" data-quote="q2" title="Свидетельство источника">ИСТОЧНИК</button></footer></blockquote>
 <p class="dim small">Носители: Alien: Covenant (2017) <a class="int src-link" data-go="tab-src" data-ref="src-cinema">[Кино]</a></p>
 <p>Колонизационный корабль Weyland-Yutani: в 2104 году протоморф Дэвида-8 и катастрофа колонии.</p>
 <p><strong>Хронология:</strong> 2103 — старт «Завета» <a class="int src-link" data-go="tab-src" data-ref="src-yadro">[Ядро; EE]</a>; 2104 — катастрофа, протоморф <a class="int src-link" data-go="tab-src" data-ref="src-cinema">[Кино]</a></p>
@@ -1351,7 +1360,10 @@ body.nav-open #mainnav{transform:translateX(0)}
 </div>
 
 
-<div class="blk" data-nodash="1"><h4>Журнал сборки</h4><ul><li><strong>v3.30 (27.12.2026)</strong> — SC-1: строка статуса поиска (#searchCount) больше не наследует white-space:nowrap от .filterbar — сообщение о нуле результатов переносится на узких экранах вместо обрезки по правому краю. Найдено на приёмке v1.18 с телефона (скрин 27.12 ~04:05); дефект существовал до SYN-1 — overflow-прогоны не гоняли активный поиск с нулём совпадений. Правка scoped: только #searchCount, шапка поиска не менялась. qa v59: +3 теста SC; смоук 266/266; chromium 420/393/700 — перенос подтверждён, переливов нет, ошибок 0.</li>
+<div class="blk" data-nodash="1"><h4>Журнал сборки</h4><ul><li><strong>v3.34 (28.12.2026)</strong> — UX-релиз по отчёту improvements/research-ux-intuition.md (аудит навигации, 7 находок): Р1 — универсальные крошки: строка «◀ НАЗАД · откуда-пришли → текущая» показывается на всех вкладках (механика fillCrumbs расширена; вложенные цепочки сохранены), клик по крошке «откуда» — возврат одним тапом; Р2 — кнопка «◀ НАЗАД» (history.back, показывается при navDepth>0 — только когда есть внутренняя история; popstate декрементирует); Р3 — document.title = «{вкладка} — Самописец» (читаемая история браузера); Р4 — постоянный маркер цели перехода .hl-pin (пунктирная рамка, снимается при следующем переходе), в печати рамка снята; diff-механика не считает крошки правкой (idDiff исключает #crumbs — навигационный динамический сегмент). UX-6 (меню при hash-входе) — решение не внесено. qa v63: EXPECT без изменений (backBtns 17, tbtnMini 76, qBtns 8), CR9 → 3.34, +UXN1–UXN4 (крошки/возврат/title/маркер).</li>
+<li><strong>v3.33 (28.12.2026)</strong> — Ф2 (книги Titan), вторая партия: две цитаты — «Чужой: Изоляция» (Кит Р. А. ДеКандидо; АСТ, 2020, ISBN 978-5-17-118970-9; перевод Д. Приемышева и А. Тугушевой; 352 стр.) — переписка Эллен и Аманды (карточка Аманды; панель без ссылки на реестр — карточка Изоляции в реестре отсутствует) и «Aliens: Bishop» (T.R. Napper; Titan Books, hardback 05.12.2023, ISBN 978-1803364513; ebook ISBN 9781803364667; 496 стр.) — Майкл Бишоп о загрузке сознания в Мать (карточка Бишопа II, реестр carr-16). Тексты сверены по электронным копиям (epub); страницы бумажных изданий — при сверке с копиями. openQuote: ссылка «В РЕЕСТРЕ МЕДИИ» показывается только при наличии ref. qa v62: EXPECT.qBtns 8, tbtnMini 76, CR9 → 3.33, +Q16/Q17.</li>
+<li><strong>v3.32 (27.12.2026)</strong> — Ф2 (книги Titan), пилот: две цитаты Alien: Into Charybdis (Алекс Уайт; Titan Books, 2021, hardback ISBN 978-1-78909-553-1; гл. 12 «Black Drop») — капитан Кайли Данкан: карточка персонажа («Because I’m an officer…») и карточка LV-991 «Хасанова» (брифинг о Gardenia). Тексты сверены по электронной копии (PDF-стр. 138/141); страница бумажного издания — при сверке с копией. Подпись внешней ссылки панели теперь настраивается по цитате (для книг — страница издания Titan Books; вхождение сверено: 23.02.2021, $24.95). qa v61: EXPECT.qBtns 6, tbtnMini 74, +2 Q-теста (Q14/Q15).</li>
+<li><strong>v3.31 (27.12.2026)</strong> — Ф1 (v1.20): цитатные блоки со свидетельствами источников — пилот на четырёх карточках УР.1 («Прометей» — реплика Дэвида-8 и выступление Уэйланда, «Завет» — реплика Дэвида-8, «Чужие» — реплика Рипли). Тексты реплик сверены по Wikiquote (EN) и сборкам киноцитат; русские варианты — перевод редакции. Панель «СВИДЕТЕЛЬСТВО» по паттерну панели закладок: мини-кнопка «ИСТОЧНИК» в цитатном блоке, словарь метаданных QUOTES, переход в МЕДИИ и внешняя ссылка Wikiquote, закрытие по Esc, взаимное исключение с панелью закладок и контроля, скрытие в печати. МЕТОД дополнен разделом цитирования (ст. 1274 ГК РФ: короткая цитата, автор и источник рядом; полные тексты и сканы страниц не переносятся).</li><li><strong>v3.30 (27.12.2026)</strong> — SC-1: строка статуса поиска (#searchCount) больше не наследует white-space:nowrap от .filterbar — сообщение о нуле результатов переносится на узких экранах вместо обрезки по правому краю. Найдено на приёмке v1.18 с телефона (скрин 27.12 ~04:05); дефект существовал до SYN-1 — overflow-прогоны не гоняли активный поиск с нулём совпадений. Правка scoped: только #searchCount, шапка поиска не менялась. qa v59: +3 теста SC; смоук 266/266; chromium 420/393/700 — перенос подтверждён, переливов нет, ошибок 0.</li>
 <li><strong>v3.29 (27.12.2026)</strong> — SYN-1: синонимы полнотекстового поиска (словарь SEARCH_SYN, 13 статей, симметричный маппинг; исторические и альтернативные формы находятся вместе с основной: харибда/чарибдис, магинот/мажино, джеремайя/джеремия/джемайя, овоморф/оваморф/ооморф, куросаки/курасаки, хэдли-хоуп/хадли-хоуп, мутер/muthur, чужой/alien, вэйланд-ютани/weyland-yutani, ностромо/nostromo, сулако/sulaco, анкорпойнт/anchorpoint, uscm/uscmc). Логика: И по токенам, ИЛИ по вариантам; запросы без словарных токенов — прежняя подстрока; подсветка всех найденных вариантов (длинные первыми). qa v58: EXPECT.synCount 13, +9 тестов SYN; смоук 263/263; chromium 420/700/1280 — переливов нет, ошибок 0; синонимический поиск подтверждён в Chromium.</li>
 <li><strong>v3.28 (27.12.2026)</strong> — пруфридинг C4 партия 3 (каталог/барные/сеть): Н1 — Infiltrator: автор исправлен на Уэстона Оше (карточка реестра и событие 2202); Н2 — Dark Descent: разработчик/издатель Tindalos Interactive / Focus Entertainment (2 места); Н3 — Alien (Atari): 1982; Н4 — «Alien Trilogy»: официальное название; Н5 — Prototype: Тим Ваггонер (карточка и событие 2139), линия Resistance–Rescue — Брайан Вуд, 2140 (карточка комиксов); Н6 — строка [BBW] обновлена по итогам v3.25 (Castor’s Cradle — носитель Rogue Incursion, в BBW EE не исключено); Н7 — Colony War: события 2186; Н8 — Vasquez: 2201 подтверждён (В. Кастро); Н14 — в реестре строка «Романы Tier III» (УР.3), связи mat-27/28/29 перенаправлены; косметика: интро каталога и барных. qa v57: media 33, catLinks 32, catBack 7, tbtnMini 68; смоук 254/254; chromium 420/700/1280 — переливов нет, ошибок 0.</li>
 <li><strong>v3.27 (27.12.2026)</strong> — пруфридинг C4 партия 2 (локации/техника): Н1 — восстановлены data-locfind у 27 кнопок «В ХРОНОЛОГИИ» (персонажи ×11, техника ×16; класс глотал атрибут, автопоиск хронологии не подставлял ключ); Н2 — RAP в «Анкорпойнте»: [Пресса] → [Сценарий] ×2, носители выровнены по шахте «Джеремайи VI»; Н3 — «Эребос»: добавлена кнопка term-51 (счётчик «В ТЕРМИНАХ: 2» теперь соответствует); Н4 — M540 ARC: добавлена кнопка «В ХРОНОЛОГИИ» (ключ «Отаго», событие 2198); Н5 — носители UAS Archangel: BBW снят → EE (TL) + Xenopedia; Н7 — написания колонии «Чарибдис» в loc-5, записи Colony War и событии 2185 выровнены по форме BBW RU; Н8 — сверно M540 получила тег [Xenopedia; AvPC]; кавычки у Fighting Joe в loc-15 сняты (выравнивание по term-38). Отложено: ранги Фейян Ко/Пайпер (FTE 2, сверка по материалам игры). qa v56: EXPECT.locFindBtns 44, +9 тестов C4P2.</li>
@@ -1692,7 +1704,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 
 <section id="tab-method" class="pane hidden">
 <h2>Методология: перевод и поиск истинного смысла терминов</h2>
-<div class="blk"><h4>1. Лестница источников (сверху вниз)</h4>
+<div class="blk"><h4>0. Цитирование и свидетельства (v1.20)</h4><p>Реплики и фрагменты приводятся коротко, с указанием автора и источника рядом с цитатой (ст. 1274 ГК РФ: цитирование в научных, полемических, критических и информационных целях). Полные тексты не воспроизводятся; сканы страниц и изображения-кропы не переносятся. Мини-кнопка «ИСТОЧНИК» в цитатном блоке открывает панель «СВИДЕТЕЛЬСТВО»: автор, произведение, носитель из реестра МЕДИИ, ссылка на внешнюю верификацию (Wikiquote). Точный английский текст сверяется по внешним компиляциям; русский вариант — перевод редакции.</p></div> <div class="blk"><h4>1. Лестница источников (сверху вниз)</h4>
 <ol>
 <li><strong>Официальная русская локализация Free League (Студия 101)</strong> — «Чужой. Основная книга правил», «Чужой. Колониальные морпехи: военно-полевой справочник», «Колесница богов», Rapture Protocol. Если термин переведён там — берём локализацию без изменений (например, «Империя Трёх Миров», «МЮТЕР», «Колесница богов»).</li>
 <li><strong>Локализация предыдущей части той же студии</strong> — naming-прецедент Cold Iron: официальные русские субтитры Fireteam Elite дают классы Gunner, Recon, Doc, Technician, Demolisher («Doc» → «Медик»); врагов и классы сиквела сверяем по ним раньше смыслового перевода.</li>
@@ -1924,6 +1936,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <button id="myRefresh" aria-label="Обновить список закладок">ОБНОВИТЬ СПИСОК</button>
 <div id="myList"></div>
 </div>
+<div id="qPanel" class="hidden" role="dialog" aria-label="Свидетельство источника цитаты" aria-hidden="true"><h4 style="margin:0 0 6px;color:var(--acc2)">СВИДЕТЕЛЬСТВО</h4><div id="qBody"></div><button id="qClose" aria-label="Закрыть свидетельство">ЗАКРЫТЬ</button></div>
 <button id="toTop" class="hidden" title="Наверх" aria-label="Прокрутка наверх">▲ НАВЕРХ</button>
 <button id="ctrlBtn" title="Панель управления" aria-haspopup="true" aria-expanded="false">✎ РЕЖИМ КОНТРОЛЯ</button>
 <div id="ctrlPanel" class="hidden">
@@ -1949,7 +1962,7 @@ body.nav-open #mainnav{transform:translateX(0)}
 <script id="app">
 (function(){
 var main = document.getElementById('main');
-var APP_VER = '3.30';
+var APP_VER = '3.34';
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 var saveKey = 'wyArchive';
 var hashNav = false;
@@ -1961,18 +1974,21 @@ function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 
 /* ---------- anchors ---------- */
 var histApply = false;
+  var navDepth = 0;
+  var lastTopEl = null;
 function syncHash(chain){
   var h = '#' + chain.map(function(el){ return el.id.replace(/^tab-/,''); }).join('/');
   if(location.hash !== h && h.length > 1){
-    try{ (histApply ? history.replaceState : history.pushState).call(history, {p:h}, '', h); }
+    try{ if(histApply){ history.replaceState({p:h}, '', h); } else { history.pushState({p:h}, '', h); navDepth++; } }
     catch(e){ try{ location.hash = h; }catch(e2){} }
   }
 }
 function flash(el){
   if(!el) return;
   try{ el.scrollIntoView({block:'center'}); }catch(e){}
+  qa('.hl-pin').forEach(function(x){ x.classList.remove('hl-pin'); });
   el.classList.add('hl');
-  setTimeout(function(){ el.classList.remove('hl'); }, 2000);
+  setTimeout(function(){ el.classList.remove('hl'); el.classList.add('hl-pin'); }, 2000);
 }
 function fromHash(){
   var h = location.hash.replace(/^#/,'');
@@ -2059,13 +2075,18 @@ function crumbName(el){
   if(b) return b.textContent.trim();
   return el.getAttribute('data-label') || el.id;
 }
-function fillCrumbs(chain){
+function fillCrumbs(chain, prevEl){
   var c = document.getElementById('crumbs');
   if(!c) return;
-  if(chain.length < 2){ c.classList.remove('on'); c.innerHTML = ''; return; }
-  c.innerHTML = chain.map(function(el){
-    return '<button class="tbtn" data-pane="' + el.id + '" role="tab" aria-selected="false" style="padding:1px 6px;font-size:11px">' + crumbName(el) + '</button>';
-  }).join('<span class="sep">\u2192</span>');
+  var showBack = navDepth > 0;
+  var showPrev = !!(prevEl && prevEl.id !== chain[0].id && !hashNav);
+  if(!showBack && !showPrev && chain.length < 2){ c.classList.remove('on'); c.innerHTML = ''; return; }
+  var crumbsBtn = function(el){ return '<button class="tbtn" data-pane="' + el.id + '" role="tab" aria-selected="false" style="padding:1px 6px;font-size:11px">' + crumbName(el) + '</button>'; };
+  var navParts = [];
+  if(showPrev) navParts.push(crumbsBtn(prevEl));
+  if(chain.length >= 2){ navParts = navParts.concat(chain.map(crumbsBtn)); } else { navParts.push(crumbsBtn(chain[0])); }
+  var navStr = navParts.join('<span class="sep">\u2192</span>');
+  c.innerHTML = showBack ? '<button class="tbtn bback" title="Вернуться назад" aria-label="Вернуться назад">\u25c0 НАЗАД</button> ' + navStr : navStr;
   c.classList.add('on');
 }
 function buildSubnav(){
@@ -2101,6 +2122,7 @@ function updateRpgPath(root){ var el = document.getElementById('rpgPath'); if(!e
 function openPane(id){
   var pane = document.getElementById(id);
   if(!pane) return;
+  var prevEl = (!hashNav && lastTopEl && lastTopEl.id !== pane.id) ? lastTopEl : null;
   var chain = [pane];
   var p = pane.parentElement;
   while(p && p !== main){
@@ -2120,10 +2142,12 @@ function openPane(id){
     vis.forEach(auto);
   })(chain[0]); syncTopState(chain[0].id); updateRpgPath(chain[0]);
   if(!hashNav) syncHash(chain);
-  fillCrumbs(chain);
+  fillCrumbs(chain, prevEl);
+  lastTopEl = chain[0];
   window.scrollTo(0,0);
   updateEraActive();
   syncSearchGroups(chain[0].id);
+  try{ document.title = crumbName(chain[0]) + ' — Самописец'; }catch(e){}
 }
 
 /* ---------- WEB-nav: two-level sections + filterzone ---------- */
@@ -2198,7 +2222,46 @@ function syncTopState(id){
     });
   });
 })();
-function syncPanelOverlap(){var cpP=document.getElementById('ctrlPanel'),mpP=document.getElementById('myPanel');document.body.classList.toggle('panel-open',(cpP&&!cpP.classList.contains('hidden'))||(mpP&&!mpP.classList.contains('hidden')));}
+function syncPanelOverlap(){var cpP=document.getElementById('ctrlPanel'),mpP=document.getElementById('myPanel'),qpP=document.getElementById('qPanel');document.body.classList.toggle('panel-open',(cpP&&!cpP.classList.contains('hidden'))||(mpP&&!mpP.classList.contains('hidden'))||(qpP&&!qpP.classList.contains('hidden')));}
+/* ---------- цитаты: панель свидетельств (Ф1, v1.20) ---------- */
+function openQuote(btn){
+  var qid = btn.getAttribute('data-quote'), q = QUOTES[qid];
+  if(!q) return;
+  var bq = btn.closest('.wquote');
+  var en = bq ? bq.querySelector('.wq-en') : null;
+  var ru = bq ? bq.querySelector('.wq-ru') : null;
+  var h = '<p class="small">ЦИТАТА — <strong>' + q.auth + '</strong></p>';
+  h += '<blockquote class="wquote" style="margin:6px 0"><p class="wq-en">' + (en ? en.innerHTML : '') + '</p>';
+  if(ru) h += '<p class="wq-ru">' + ru.innerHTML + '</p>';
+  h += '</blockquote>';
+  h += '<p class="small">Источник: ' + q.src + '.</p>';
+  h += '<p class="small dim">' + q.note + '</p>';
+  h += '<p>' + (q.ref ? '<a class="int" data-go="tab-media" data-ref="' + q.ref + '">В РЕЕСТРЕ МЕДИИ: ' + q.media + '</a> · ' : '') + '<a href="' + q.link + '" target="_blank" rel="noopener">' + (q.lnk || 'Wikiquote (EN)') + '</a></p>';
+  var body = document.getElementById('qBody');
+  if(body) body.innerHTML = h;
+  var qp = document.getElementById('qPanel');
+  var cp = document.getElementById('ctrlPanel');
+  if(cp && !cp.classList.contains('hidden')){ cp.classList.add('hidden'); cp.setAttribute('aria-hidden','true'); var cbx = document.getElementById('ctrlBtn'); if(cbx) cbx.setAttribute('aria-expanded','false'); }
+  var mp = document.getElementById('myPanel');
+  if(mp && !mp.classList.contains('hidden')){ mp.classList.add('hidden'); mp.setAttribute('aria-hidden','true'); var mbx = document.getElementById('myNavBtn'); if(mbx) mbx.setAttribute('aria-expanded','false'); }
+  if(qp){ qp.classList.remove('hidden'); qp.setAttribute('aria-hidden','false'); }
+  syncPanelOverlap();
+  var fc = qp ? qp.querySelector('button') : null;
+  if(fc) fc.focus();
+}
+function closeQuote(){
+  var qp = document.getElementById('qPanel');
+  if(qp && !qp.classList.contains('hidden')){ qp.classList.add('hidden'); qp.setAttribute('aria-hidden','true'); }
+  syncPanelOverlap();
+}
+(function(){
+  var qBodyEl = document.getElementById('qBody');
+  if(qBodyEl) qBodyEl.addEventListener('click', function(e){
+    var t = e.target;
+    while(t && t !== qBodyEl && !(t.classList && t.classList.contains('int'))) t = t.parentNode;
+    if(t && t !== qBodyEl) closeQuote();
+  });
+})();
 /* ---------- canon filter ---------- */
 var curCanon = 'all';
 function applyFilter(mode){
@@ -2228,6 +2291,19 @@ style.textContent = '.cf-hidden{display:none!important}.tg-hidden{display:none!i
 style.textContent += 'body.compact .srctag{display:none}body.compact #tab-method .srctag{display:inline}body.compact .blk{padding:10px 14px;margin:8px 0}body.compact #main{line-height:1.45}#ctrlPanel button.on{border-color:var(--acc);color:var(--acc)}';
 document.head.appendChild(style);
 
+
+/* ---------- цитаты: свидетельства (Ф1, v1.20) ---------- */
+/* Тексты реплик живут в карточках (single source); QUOTES — метаданные панели. */
+var QUOTES = {
+  q1: { auth: 'Дэвид-8', src: '«Прометей» (2012, реж. Ридли Скотт), реплика Дэвида-8', ref: 'carr-5', media: '«Прометей»', link: 'https://en.wikiquote.org/wiki/Prometheus_(2012_film)', note: 'Контекст: реплика при наблюдении личинки на кончике пальца. Точный английский текст сверен по Wikiquote. Русский вариант — перевод редакции.' },
+  q2: { auth: 'Дэвид-8', src: '«Завет» (2017, реж. Ридли Скотт), диалог Дэвида-8 и Уолтера', ref: 'carr-6', media: '«Завет»', link: 'https://en.wikiquote.org/wiki/Alien:_Covenant', note: 'Контекст: разговор синтетов о служении создателям. Точный английский текст сверен по Wikiquote. Русский вариант — перевод редакции.' },
+  q3: { auth: 'Эллен Рипли', src: '«Чужие» (1986, реж. Джеймс Кэмерон), реплика Рипли', ref: 'carr-2', media: '«Чужие»', link: 'https://en.wikiquote.org/wiki/Aliens_(1986_film)', note: 'Контекст: предложение стереть очаг с орбиты после боя у колонии «Надежда Хадли». Точный английский текст сверен по Wikiquote. Русский вариант — перевод редакции.' },
+  q4: { auth: 'Питер Уэйланд', src: '«Прометей» (2012), вирусное TED-выступление (2023 в хронологии)', ref: 'carr-5', media: '«Прометей»', link: 'https://en.wikiquote.org/wiki/Prometheus_(2012_film)', note: 'Контекст: финальная фраза выступления. Точный английский текст сверен по сборкам киноцитат и Wikiquote. Русский вариант — перевод редакции.' },
+  q5: { auth: 'Капитан Кайли Данкан', src: 'Alien: Into Charybdis (Алекс Уайт; Titan Books, 2021, hardback ISBN 978-1-78909-553-1), гл. 12 «Black Drop»', ref: 'carr-16', media: 'Романы Titan', link: 'https://titanbooks.com/70416-alien-alien-into-charybdis/', lnk: 'Страница издания — Titan Books', note: 'Контекст: Беккер требует объяснений, почему план одобрен без него. Текст сверен по электронной копии (PDF-стр. 138); страница бумажного издания (560 стр.) — при сверке с копией. Русский вариант — перевод редакции.' },
+  q6: { auth: 'Капитан Кайли Данкан', src: 'Alien: Into Charybdis (Алекс Уайт; Titan Books, 2021, hardback ISBN 978-1-78909-553-1), гл. 12 «Black Drop»', ref: 'carr-16', media: 'Романы Titan', link: 'https://titanbooks.com/70416-alien-alien-into-charybdis/', lnk: 'Страница издания — Titan Books', note: 'Контекст: брифинг «Полуночников» о сигнале бедствия USCSS Gardenia. Текст сверен по электронной копии (PDF-стр. 141); страница бумажного издания (560 стр.) — при сверке с копией. Русский вариант — перевод редакции.' },
+  q7: { auth: 'Эллен Рипли и Аманда (переписка)', src: '«Чужой: Изоляция» (Кит Р. А. ДеКандидо; АСТ, 2020, ISBN 978-5-17-118970-9; перевод Д. Приемышева и А. Тугушевой; 352 стр.), официальная новеллизация', ref: '', media: '', link: 'https://ast.ru/book/chuzhoy-izolyatsiya-847362/', lnk: 'Издание — АСТ', note: 'Контекст: переписка Эллен и Аманды до отбытия «Ностромо» — мотив карточки (поиск самописца ради матери). Текст сверен по электронной копии (epub); страница бумажного издания — при сверке с копией. Официальный русский перевод (АСТ).' },
+  q8: { auth: 'Майкл Бишоп', src: 'Aliens: Bishop (T.R. Napper; Titan Books, hardback 05.12.2023, ISBN 978-1803364513; ebook ISBN 9781803364667; 496 стр.)', ref: 'carr-16', media: 'Романы Titan', link: 'https://titanbooks.com/catalog/?series=aliens', lnk: 'Каталог Titan Books', note: 'Контекст: Бишоп загружает своё сознание в security buffer корпоративной системы Мать. Сверено по электронной копии (epub); страница бумажного издания — при сверке с копией. Русский вариант — перевод редакции.' }
+};
 /* ---------- archive search ---------- */
 var searchIdx = -1, searchList = [];
 function gotoSearch(dir){
@@ -2852,8 +2928,7 @@ function normHtml(el){
 function idDiff(htmlA, htmlB){
   var dp = new DOMParser();
   var ha = {}, hb = {};
-  qa('[id]', dp.parseFromString(htmlA, 'text/html')).forEach(function(el){ ha[el.id] = djb2(normHtml(el)); });
-  qa('[id]', dp.parseFromString(htmlB, 'text/html')).forEach(function(el){ hb[el.id] = djb2(normHtml(el)); });
+  qa('[id]', dp.parseFromString(htmlA, 'text/html')).forEach(function(el){ if(el.id === 'crumbs') return; ha[el.id] = djb2(normHtml(el)); }); qa('[id]', dp.parseFromString(htmlB, 'text/html')).forEach(function(el){ if(el.id === 'crumbs') return; hb[el.id] = djb2(normHtml(el)); });
   var r = {added: [], removed: [], changed: []};
   Object.keys(ha).forEach(function(k){ if(!(k in hb)) r.added.push(k); else if(ha[k] !== hb[k]) r.changed.push(k); });
   Object.keys(hb).forEach(function(k){ if(!(k in ha)) r.removed.push(k); });
@@ -2921,6 +2996,7 @@ function goDiffId(id){
 document.addEventListener('click', function(e){
   var t = e.target;
   var el;
+  if(t.closest && t.closest('.bback')){ try{ history.back(); }catch(e2){} return; }
   if((el = t.closest('[data-pane]'))){ openPane(el.getAttribute('data-pane')); return; }
   if((el = t.closest('[data-go]'))){ openPane(el.getAttribute('data-go')); var ref = el.getAttribute('data-ref'); if(ref){ var tgt = document.getElementById(ref); if(tgt) flash(tgt); } return; }
   if((el = t.closest('[data-startera]'))){ openPane('tab-chron'); var se = document.getElementById(el.getAttribute('data-startera')); if(se) se.scrollIntoView({behavior:'smooth', block:'start'}); return; }
@@ -2964,8 +3040,12 @@ document.addEventListener('click', function(e){
   }
   if(t.id === 'ctrlBtn'){ var panel = document.getElementById('ctrlPanel'); panel.classList.toggle('hidden'); t.setAttribute('aria-expanded', panel.classList.contains('hidden')?'false':'true'); panel.setAttribute('aria-hidden', panel.classList.contains('hidden')?'true':'false');
       var mp0 = document.getElementById('myPanel');
-      if(!panel.classList.contains('hidden') && mp0){ mp0.classList.add('hidden'); mp0.setAttribute('aria-hidden','true'); var mb0 = document.getElementById('myNavBtn'); if(mb0) mb0.setAttribute('aria-expanded','false'); } syncPanelOverlap(); setControl(!document.body.classList.contains('control')); if(panel.classList.contains('hidden')){ t.focus(); } else { var fb = panel.querySelector('button'); if(fb) fb.focus(); } return; }
-  if(t.id === 'myNavBtn'){
+      if(!panel.classList.contains('hidden') && mp0){ mp0.classList.add('hidden'); mp0.setAttribute('aria-hidden','true'); var mb0 = document.getElementById('myNavBtn'); if(mb0) mb0.setAttribute('aria-expanded','false'); } var qp0 = document.getElementById('qPanel'); if(!panel.classList.contains('hidden') && qp0 && !qp0.classList.contains('hidden')){ qp0.classList.add('hidden'); qp0.setAttribute('aria-hidden','true'); } syncPanelOverlap(); setControl(!document.body.classList.contains('control')); if(panel.classList.contains('hidden')){ t.focus(); } else { var fb = panel.querySelector('button'); if(fb) fb.focus(); } return; }
+  var qB2 = t.classList && t.classList.contains('q-btn') ? t : null;
+     if(!qB2 && t.closest) qB2 = t.closest('.q-btn');
+     if(qB2){ openQuote(qB2); return; }
+     if(t.id === 'qClose'){ closeQuote(); return; }
+     if(t.id === 'myNavBtn'){
       var mp = document.getElementById('myPanel');
       renderStars();
       var show = mp.classList.contains('hidden');
@@ -2974,6 +3054,7 @@ document.addEventListener('click', function(e){
       t.setAttribute('aria-expanded', show ? 'true' : 'false');
       var cpM = document.getElementById('ctrlPanel');
       if(show && cpM && !cpM.classList.contains('hidden')){ cpM.classList.add('hidden'); cpM.setAttribute('aria-hidden','true'); var cbM = document.getElementById('ctrlBtn'); if(cbM) cbM.setAttribute('aria-expanded','false'); }
+      if(show){ var qpM = document.getElementById('qPanel'); if(qpM && !qpM.classList.contains('hidden')){ qpM.classList.add('hidden'); qpM.setAttribute('aria-hidden','true'); } }
       syncPanelOverlap();
       return;
     }
@@ -3038,7 +3119,7 @@ var archS = document.getElementById('archSearch');
     }
   }
   window.addEventListener('hashchange', fromHash);
-  window.addEventListener('popstate', fromHash);
+  window.addEventListener('popstate', function(){ navDepth = Math.max(0, navDepth - 1); fromHash(); });
   /* ---------- keyboard nav (v3.00, UI U11) ---------- */
   var mnK = document.getElementById('mainnav');
   if(mnK){ mnK.addEventListener('keydown', function(e){
@@ -3095,6 +3176,8 @@ var archS = document.getElementById('archSearch');
       if(cp && !cp.classList.contains('hidden')){ cp.classList.add('hidden'); var cb0 = document.getElementById('ctrlBtn'); if(cb0){ cb0.setAttribute('aria-expanded','false'); cp.setAttribute('aria-hidden','true'); cb0.focus(); } }
       var mpE = document.getElementById('myPanel');
       if(mpE && !mpE.classList.contains('hidden')){ mpE.classList.add('hidden'); mpE.setAttribute('aria-hidden','true'); var mbE = document.getElementById('myNavBtn'); if(mbE){ mbE.setAttribute('aria-expanded','false'); mbE.focus(); } }
+      var qpE = document.getElementById('qPanel');
+      if(qpE && !qpE.classList.contains('hidden')){ qpE.classList.add('hidden'); qpE.setAttribute('aria-hidden','true'); }
       syncPanelOverlap();
       return;
     }
