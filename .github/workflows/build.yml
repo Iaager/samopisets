@@ -1,1 +1,52 @@
+name: editorial-build
 
+# Сборка редакционного контура: валидация → рендер → смоук → коммит.
+# При любом отказе валидации публичный сайт НЕ меняется.
+# index.html Action не трогает никогда.
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'img/**', 'tools/render.py']
+  pull_request:
+    paths: ['content/**', 'img/**', 'tools/render.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # коммит сгенерированных news.html/gallery.html (только из main)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate (и для PR, и для main)
+        run: |
+          python tools/render.py --validate-only
+
+      - name: Render (только main)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          python tools/render.py
+
+      - name: Commit (только main, только при изменениях)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "samopisets-editorial-bot"
+          git config user.email "action@users.noreply.github.com"
+          git add news.html gallery.html ATTRIBUTIONS.md
+          if git diff --cached --quiet; then
+            echo "Изменений нет — коммит не нужен."
+          else
+            git commit -m "editorial: пересборка news/gallery из content/ (${GITHUB_SHA::7})"
+            git push
+          fi
