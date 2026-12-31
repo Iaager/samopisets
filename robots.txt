@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /404.html
+Sitemap: https://iaager.github.io/samopisets/sitemap.xml
